@@ -15,27 +15,26 @@ A Dopant Network Processing Unit (DNPU) is a novel concept for an electronic mat
 
 ![Insert Image](https://raw.githubusercontent.com/BraiNEdarwin/brains-py/master/doc/figures/dnpu.png)The principle of a DNPU can be exploited in different ways, as different materials can be used as dopant or host and the number of electrodes can vary. This package supports the exploration of functionality using DNPUs, regardless of their material, and/or number of electrodes. More information on the concept of DNPUs and some of its applications can be found in [[1]]((https://doi.org/10.1038/s41586-019-1901-0))[[2]](https://arxiv.org/abs/2007.12371). Below, an artistic representation of a DNPU with eight electrodes, fabricated with Silicon and Boron.
 
-## Training process
+## Training process for a single DNPU
 
-In order to tune the output current(s) for a particular purpose, the device can be trained. The training process consists on finding the optimal voltages such that the DNPU exhibits the desired non-linearity for a particular task (*e.g.,* making the device behave as an XOR boolean gate). 
+In order to tune the output current(s) for a particular purpose, the device can be trained. The training process consists on searching the optimal control voltages such that the DNPU exhibits the desired non-linearity for a particular task (*e.g.,* making the device behave as an XOR boolean gate). Once the optimal control voltage values are found, these can always be used to make a particular DNPU behave in a particular way. The DNPU is expected to maintain the same control voltages for a particular task over time. 
 
+A single DNPU can be trained using the following algorithms
 
+- **Genetic Algorithm**: In computer science and operations research, a genetic algorithm (GA) is a meta-heuristic inspired by the process of natural selection that belongs to the larger class of evolutionary algorithms (EA). Genetic algorithms are commonly used to generate high-quality solutions to optimization and search problems by relying on bio-inspired operators such as mutation, crossover and selection. This algorithm is suitable for experiments with reservoir computing. [[2]](https://books.google.nl/books?hl=en&lr=&id=0eznlz0TF-IC&oi=fnd&pg=PP9&ots=shoJ1029Jc&sig=wZ2khjtK5Gf468MmMZ-xOxepr1M&redir_esc=y#v=onepage&q&f=false)
+- **Gradient Descent**: Gradient descent is a first-order iterative optimization algorithm for finding the minimum of a function. To find a local minimum of a function using gradient descent, one takes steps proportional to the negative of the gradient (or approximate gradient) of the function at the current point. If, instead, one takes steps proportional to the positive of the gradient, one approaches a local maximum of that function; the procedure is then known as gradient ascent [[3]](https://doi.org/10.1057/palgrave.jors.2600425).
 
-Once we choose input and readout electrodes, the device can be activated by applying voltages to the remaining electrodes, which we call activation electrodes. The dopants in the active region form an atomic-scale network through which the electrons can hop from one electrode to another. This physical process results in an output current at the readout that depends non-linearly on the voltages applied at the activation electrodes. By tuning the voltages applied to some of the electrodes, the output current can be controlled as a function of the voltages at the remaining electrodes. This tunability can be exploited to solve various linearly non-separable classification tasks.
-
-## Training Flavours ##
+## Training Flavours for a single DNPU ##
 
 This package supports the exploration of DNPUs and DNPU architectures in the following flavours:
 
 **On-chip training** : The on-chip training enables to look for adequate control voltages for a task directly on the DNPU or on the DNPU architecture.
 
-**Off-chip training** The off-chip training technique uses a Deep Neural Network to simulate the behaviour of a single DNPU [3]. This package supports to find fuctionality on surrogate models, or surrogate model architectures, and then seamlessly validate the simulation results on hardware DNPU(s), or DNPU architectures.
+**Off-chip training** The off-chip training technique uses a Deep Neural Network to simulate the behaviour of a single DNPU [1]. This package supports to find fuctionality on surrogate models, or surrogate model architectures, and then seamlessly validate the simulation results on hardware DNPU(s), or DNPU architectures.
 
-## Training Algorithms ##
+## Designing multi DNPU circuits  ##
 
-**Genetic Algorithm**: In computer science and operations research, a genetic algorithm (GA) is a meta-heuristic inspired by the process of natural selection that belongs to the larger class of evolutionary algorithms (EA). Genetic algorithms are commonly used to generate high-quality solutions to optimization and search problems by relying on bio-inspired operators such as mutation, crossover and selection. This algorithm is suitable for experiments with reservoir computing. [4]
-
-**Gradient Descent**: Gradient descent is a first-order iterative optimization algorithm for finding the minimum of a function. To find a local minimum of a function using gradient descent, one takes steps proportional to the negative of the gradient (or approximate gradient) of the function at the current point. If, instead, one takes steps proportional to the positive of the gradient, one approaches a local maximum of that function; the procedure is then known as gradient ascent [5].
+Since the 
 
 ## Setups ##
 
@@ -43,8 +42,8 @@ This package supports the exploration of DNPUs and DNPU architectures in the fol
 
 ## Bibliography ##
 
-[3] HCR Euler, MN Boon, JT Wildeboer, B van de Ven, T Chen, H Broersma, PA Bobbert, WG van der Wiel (2020). A Deep-Learning Approach to Realising Functionality in Nanoelectronic Devices. [https://doi.org/10.1038/s41565-020-00779-y](https://doi.org/10.1038/s41565-020-00779-y)
+[1] HCR Euler, MN Boon, JT Wildeboer, B van de Ven, T Chen, H Broersma, PA Bobbert, WG van der Wiel (2020). A Deep-Learning Approach to Realising Functionality in Nanoelectronic Devices. [https://doi.org/10.1038/s41565-020-00779-y](https://doi.org/10.1038/s41565-020-00779-y)
 
-[4] Mitchell, Melanie (1996). An Introduction to Genetic Algorithms. Cambridge, MA: MIT Press. [ISBN 9780585030944](https://books.google.nl/books?hl=en&lr=&id=0eznlz0TF-IC&oi=fnd&pg=PP9&ots=shoJ1029Jc&sig=wZ2khjtK5Gf468MmMZ-xOxepr1M&redir_esc=y#v=onepage&q&f=false)
+[2] Mitchell, Melanie (1996). An Introduction to Genetic Algorithms. Cambridge, MA: MIT Press. [ISBN 9780585030944](https://books.google.nl/books?hl=en&lr=&id=0eznlz0TF-IC&oi=fnd&pg=PP9&ots=shoJ1029Jc&sig=wZ2khjtK5Gf468MmMZ-xOxepr1M&redir_esc=y#v=onepage&q&f=false)
 
-[5] D. P. Bertsekas (1997). Nonlinear programming. Journal of the Operational Research Society, Volume 48, Issue 3. [https://doi.org/10.1057/palgrave.jors.2600425](https://doi.org/10.1057/palgrave.jors.2600425).
+[3] https://en.wikipedia.org/wiki/Gradient_descent
