@@ -1,22 +1,26 @@
 ## 0. Prerequisite installs:
 
-[Download](https://www.anaconda.com/download) Anaconda (with python3 version) for your Operating System, and install it following the official instructions:
+**0.1** [Download](https://www.anaconda.com/download) and install Anaconda (with python3 version) for your Operating System, and install it following the official instructions ([Linux](https://docs.continuum.io/anaconda/install/linux/), [Windows](https://docs.continuum.io/anaconda/install/windows/), or [Mac](https://docs.continuum.io/anaconda/install/mac-os/))
 
--   [Linux](https://docs.continuum.io/anaconda/install/linux/)
--   [Windows](https://docs.continuum.io/anaconda/install/windows/)
--   [Mac](https://docs.continuum.io/anaconda/install/mac-os/)
+**0.2** Download and install [git](https://git-scm.com/), depending on your skills to use the command line of git, you can also use a graphical user interface [extension](https://git-scm.com/downloads/guis) to help you managing the commands.
 
-Depending on your needs, you can install one or more of  [Clone](https://word2md.com/C:%5CData%5CSoftware%5CClone) the following repositories from https://github.com/BraiNEdarwin:
+**0.3** If your system has a [GPU that supports CUDA](https://developer.nvidia.com/cuda-gpus), install CUDA on your system first. Make sure that your cuda version is the highest supported by the latest **pytorch** libraries before installing cuda [here](https://pytorch.org/get-started/locally/). You can download the version you need from the official NVIDIA website: [https://developer.nvidia.com/cuda-downloads](https://developer.nvidia.com/cuda-downloads).
+
+## 1. Clone repository:
+
+**Before you start with the installation, decide if you are going to implement your own features that could benefit brains-py or any of its packages. If you are unsure about this, please contact either your University of Twente supervisor, or one of the maintainers of this repository. If you are going to develop some code around brains-py please read the developer instructions before doing your installation. Feel free to create your own github account and fork this repository. Once it is forked, you can clone it from your own fork, instead of this one. **
+
+[Clone](https://word2md.com/C:%5CData%5CSoftware%5CClone) the repositories you need. Depending on your needs, you can clone, and follow the installation, of one or more of the following packages (brains-py, brainspy-tasks, and brainspy-smg). More information about the packages can be found in the user instructions. 
+
+Depending on your needs, the installation of the packages might be from the official repository https://github.com/BraiNEdarwin, or from your own fork  https://github.com/<your  github username> . The main packages can be found in:
 
 * [https://github.com/BraiNEdarwin/brains-py.git](https://github.com/BraiNEdarwin/brains-py.git)
 * [https://github.com/BraiNEdarwin/brainspy-tasks.git](https://github.com/BraiNEdarwin/brainspy-tasks.git)
 * [https://github.com/BraiNEdarwin/brainspy-smg.git](https://github.com/BraiNEdarwin/brainspy-smg.git)
 
-If your system has a [GPU that supports CUDA](https://developer.nvidia.com/cuda-gpus), install CUDA on your system first. As of the time of writing (October 2020), Pytorch supports CUDA 10.2. We recommend that you install this version: [https://developer.nvidia.com/cuda-10.2-download-archive](https://developer.nvidia.com/cuda-10.2-download-archive). For some systems the latest version of CUDA (11.1) is also known to work, you can try this on your own risk: [https://developer.nvidia.com/cuda-downloads](https://developer.nvidia.com/cuda-downloads).
 
 
-
-## 1. Create and activate Anaconda environment
+## 2. Create and activate Anaconda environment
 
 **1.1 Create** an environment (choose name, e.g. "bspy"):
 
@@ -28,9 +32,9 @@ If your system has a [GPU that supports CUDA](https://developer.nvidia.com/cuda-
 
 
 
-## 2. Install Pytorch
+## 3. Install Pytorch
 
-The installation of the **pytorch** package depends on the hardware you are using to run it, particularly if you are using GPU(s) or not (see [link](https://pytorch.org/get-started/locally/)), for example:
+Install the **pytorch** package on the environment you just created. The installation of the **pytorch** package depends on the hardware you are using to run it, particularly if you are using GPU(s) or not (see [link](https://pytorch.org/get-started/locally/)), for example:
 
 ``conda install pytorch torchvision cpuonly -c pytorch``
 
@@ -43,7 +47,7 @@ It should return "True" if CUDA support is available.
 
 
 
-## 3. Install brains-py package
+## 4. Install brains-py package
 
 **3.1** go to the directory " **brains-py**", in the directory tree where you cloned the repository. Run the setup file. The setup file can be run with two flags: 'install' or 'develop'. If you intend to modify the code in any way in the future, perhaps adding a new feature, run the following command:
 
