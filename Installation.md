@@ -1,4 +1,4 @@
-0. Prerequisite installs:**
+**0. Prerequisite installs:**
 
 [Download](https://www.anaconda.com/download) Anaconda (with python3 version) for your Operating System, and install it following the official instructions:
 
