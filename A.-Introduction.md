@@ -44,3 +44,17 @@ For a single DNPU, both algorithms can be applied in the following flavours:
 The off-chip training flavour simulates the input-to-output relationship of the electrodes of a DNPU using a deep neural network. The input data is gathered from the hardware DNPU using one of our hardware setups. WThe neural network simulating the DNPU is trained using the Pytorch library on the Surrogate Model Generator (SMG) repository [[2]](https://github.com/BraiNEdarwin/brainspy-smg). Once the simulation model is produced, its parameters are frozen, and the control voltages applied to the model are declared as learnable parameters. Using different models of DNPUs, and taking advantage of the modules provided by Pytorch library, the code from this repository can be used to quickly simulate circuits consisting of one or more DNPUs. The circuits can be trained using any of the different gradient descent techniques provided by Pytorch. 
 
 This framework enables to explore different mathematical operations, corresponding to circuit operations which can be applied to the outputs of DNPU models, helping to find different possible hardware designs for DNPU architectures.  Additionally, the framework helps to save models, and enables to seamlessly validate the results obtained on the different hardware setups by reproducing the information stored in these models.
+
+## Hardware setups ##
+
+
+
+## Bibliography ##
+
+[1] HCR Euler, MN Boon, JT Wildeboer, B van de Ven, T Chen, H Broersma, PA Bobbert, WG van der Wiel (2020). A Deep-Learning Approach to Realising Functionality in Nanoelectronic Devices. [https://doi.org/10.1038/s41565-020-00779-y](https://doi.org/10.1038/s41565-020-00779-y)
+
+[2] https://github.com/BraiNEdarwin/brainspy-smg
+
+[3] Mitchell, Melanie (1996). An Introduction to Genetic Algorithms. Cambridge, MA: MIT Press. [ISBN 9780585030944](https://books.google.nl/books?hl=en&lr=&id=0eznlz0TF-IC&oi=fnd&pg=PP9&ots=shoJ1029Jc&sig=wZ2khjtK5Gf468MmMZ-xOxepr1M&redir_esc=y#v=onepage&q&f=false)
+
+[4] https://en.wikipedia.org/wiki/Gradient_descent
