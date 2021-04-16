@@ -1,5 +1,3 @@
-* 
-
 ## 0. Prerequisite installs:
 
 **0.1** [Download](https://www.anaconda.com/download) and install Anaconda (with python3 version) for your Operating System, and install it following the official instructions ([Linux](https://docs.continuum.io/anaconda/install/linux/), [Windows](https://docs.continuum.io/anaconda/install/windows/), or [Mac](https://docs.continuum.io/anaconda/install/mac-os/))
