@@ -1,0 +1,176 @@
+* 
+
+## 0. Prerequisite installs:
+
+**0.1** [Download](https://www.anaconda.com/download) and install Anaconda (with python3 version) for your Operating System, and install it following the official instructions ([Linux](https://docs.continuum.io/anaconda/install/linux/), [Windows](https://docs.continuum.io/anaconda/install/windows/), or [Mac](https://docs.continuum.io/anaconda/install/mac-os/))
+
+**0.2** Download and install [git](https://git-scm.com/), depending on your skills to use the command line of git, you can also use a graphical user interface [extension](https://git-scm.com/downloads/guis) to help you managing the commands.
+
+**0.3** If your system has a [GPU that supports CUDA](https://developer.nvidia.com/cuda-gpus), install CUDA on your system first. Make sure that your cuda version is the highest supported by the latest **pytorch** libraries before installing cuda [here](https://pytorch.org/get-started/locally/). You can download the version you need from the official NVIDIA website: [https://developer.nvidia.com/cuda-downloads](https://developer.nvidia.com/cuda-downloads).
+
+## 1. Clone repository:
+
+**Before you start with the installation, decide if you are going to implement your own features that could benefit brains-py or any of its packages. If you are unsure about this, please contact either your University of Twente supervisor, or one of the maintainers of this repository. If you are going to develop some code around brains-py please read the developer instructions before doing your installation. Feel free to create your own github account and fork this repository. Once it is forked, you can clone it from your own fork, instead of this one. **
+
+[Clone](https://word2md.com/C:%5CData%5CSoftware%5CClone) the repositories you need. Depending on your needs, you can clone, and follow the installation, of one or more of the following packages (brains-py, brainspy-tasks, and brainspy-smg). More information about the packages can be found in the user instructions. 
+
+You might require to clone and install the packages from the official repository https://github.com/BraiNEdarwin, or from your own fork  https://github.com/<your  github username> . The main packages can be found in:
+
+* [https://github.com/BraiNEdarwin/brains-py.git](https://github.com/BraiNEdarwin/brains-py.git)
+* [https://github.com/BraiNEdarwin/brainspy-tasks.git](https://github.com/BraiNEdarwin/brainspy-tasks.git)
+* [https://github.com/BraiNEdarwin/brainspy-smg.git](https://github.com/BraiNEdarwin/brainspy-smg.git)
+
+If you are planning to add a new feature to this repository, please make sure that you have spoken on which branch it should be done.
+
+## 2. Create and activate Anaconda environment
+
+**1.1 Create** an environment (choose name, e.g. "bspy"):
+
+``conda create -n bspy python``
+
+**1.2. Activate** the environment:
+
+``activate bspy``
+
+
+
+## 3. Install Pytorch
+
+Install the **pytorch** package on the environment you just created. The installation of the **pytorch** package depends on the hardware you are using to run it, particularly if you are using GPU(s) or not (see [link](https://pytorch.org/get-started/locally/)), for example:
+
+``conda install pytorch torchvision cpuonly -c pytorch``
+
+To check whether CUDA works properly with Pytorch, launch Python and input the following:
+
+&gt;&gt;&gt; ``import torch``
+&gt;&gt;&gt; ``print(torch.cuda.is_available())``
+
+It should return "True" if CUDA support is available.
+
+
+
+## 4. Install brains-py package
+
+**3.1** go to the directory " **brains-py**", in the directory tree where you cloned the repository. Run the setup file. The setup file can be run with two flags: 'install' or 'develop'. If you intend to modify the code in any way in the future, perhaps adding a new feature, run the following command:
+
+``python setup.py develop``
+
+**If you are unsure about this, please contact one of the maintainers of this repository. If you intend to develop some code for this repository, please read carefully the developer instructions.**
+
+If you are not planning to touch or modify the code of brains-py and you simply want to use it, you can run the following command:
+
+``python setup.py develop``
+
+**3.2** (Optional) If you require to install brainspy-tasks, go to the directory " **brainspy-tasks**" . Run the setup file with your custom flag:
+
+``python setup.py install`` 
+or 
+
+``python setup.py develop``
+
+**3.3** (Optional) If you require to install brainspy-smg, go to the directory " **brainspy-smg**". Run the setup file with your custom flag:
+
+``python setup.py install``
+or
+``python setup.py develop``
+
+
+
+## 5. (Optional) Installation for National Instruments setups
+
+As further explained into the Theory wiki, this repository has been created to support different combinations of National Instruments (NI) products. If you are installing this repository on a new hardware setup, from scratch, you will also need to download install the drivers for the instruments. Particularly the NI-DAQmx. Although it is not strictly necessary, you can also [download](https://www.ni.com/nl-nl/support/downloads/software-products/download.labview.html#369643) and install Labview for Windows, Mac OS or Linux. 
+
+If you are using a Windows operating system, you can simply [download](https://www.ni.com/nl-nl/support/downloads/drivers/download.ni-daqmx.html) the drivers from their official website. 
+
+If you are using a Linux operating system, you need to compile the packages yourself. You can find more information about which Linux distributions are supported [here](https://www.ni.com/nl-nl/support/documentation/compatibility/17/ni-daqmx-base-and-linux---os-x-compatibility.html). Follow these instructions, created by [MRPT.org](https://www.mrpt.org/NI_DAQmx_Base_in_openSUSE_64bit), to compile the packages (on OpenSUSE).
+
+**5.1 Prepare to build kernel sources **
+
+You need a few packages to compile NI’s kernel driver module. Open a console, and execute:
+
+``sudo zypper in kernel-devel kernel-source kernel-syms``
+
+Check which kernel module are you using 
+
+``uname -r``
+
+Change the directory to the /usr/src/linux-[VERSION] directory, where  [VERSION] corresponds to the currently running kernel version. Run the following, replacing [VERSION] as corresponds to your system:
+
+````
+sudo su
+zcat /boot/symvers-[VERSION].gz &gt; Module.symvers
+make cloneconfig # Configure sources for kernel
+make modules_prepare # Prepare the headers for compilation
+````
+
+**5.2 Install NI KAL **
+
+NI KAL is National Instruments’ Kernel Abstraction Layer (KAL). It is required before installing NI DAQmx Base or any other NI stuff.
+
+- [Download](https://www.ni.com/nl-nl/support/downloads/drivers/download.ni-kal.html#334223) the latest version of NI KAL from the official website.
+- Extract the .iso file, for example, right-clicking on it and selecting “Extract”.
+- Say you have now NIKAL contents in ~/Downloads/NIKAL24. Open a console and run:
+  - ``cd ~/Downloads/NIKAL24``
+  - ``sudo ./INSTALL --nodeps``
+
+Accept the license and confirm the target directory to finish the installation. Then, recompile the module kernel, with:
+
+``sudo /usr/local/natinst/nikal/bin/updateNIDrivers``
+
+Reboot your system. You can check that NI KAL has been installed correctly by running:
+
+``sudo modprobe nikal``
+
+``sudo lsmod | grep nikal``
+
+You should see something like:
+
+``nikal 93934 0``
+
+**5.3 Install NI DAQmx Base**
+
+Installing DAQmx Base in a 64bit OS is not officially supported by NI, so a few extra steps are required. Here is the recipe:
+
+- [Download](https://www.ni.com/nl-nl/support/downloads/drivers/download.ni-daqmx-base.html#326059) the latest Linux version of NI DAQmx Base
+- Save the `nidaqmxbase-3.7.0.iso ` file, for example to `~/Downloads`.
+- Open a console in the download directory and extract the ISO contents into a new directory named “DAQmx”:
+
+````
+mkdir DAQmx tmp
+sudo mount -o loop nidaqmxbase-3.7.0.iso tmp
+cp -r --no-preserve=ownership tmp/* DAQmx
+sudo umount tmp
+rm -fr tmp
+````
+
+- Before installing NVISA, patch the installation script as follows:
+
+````
+cd DAQmx/nivisa/
+chmod u+w . INSTALL 
+perl -p -i -e "s/RPMOpts=--nodeps/RPMOpts=\"--replacefiles --nodeps\"/g" INSTALL 
+perl -p -i -e "s/RPMOpts=\"\"/RPMOpts=\"--replacefiles\"/g" INSTALL
+````
+
+
+
+- Now, we can run the INSTALL script as root and NIVISA will get installed:
+
+  `` sudo ./INSTALL``
+
+- Try running niiotrace with the following command: ``/usr/local/bin/niiotrace``
+  If you see the following error: 
+
+  ``/usr/local/bin/niiotrace: error while loading shared  libraries: libgcc_s.so.1: cannot open shared object file: No such file  or directory``
+
+   you can fix it by installing the missing libraries:
+
+  ``sudo zypper in libgcc_s1-32bit libstdc++6-32bit libXinerama1-32bit Mesa-libGL1-32bit``
+
+  Try running niiotrace and it should work now.
+
+- Now we can install the rest of DAQmx Base packages"
+
+  ``cd ~/Downloads/DAQmx/ sudo rpm -i nidaqmxbase-common-3.7.0-f0.i386.rpm sudo rpm --replacefiles -i nidaqmxbase-board-support-3.7.0-f0.i386.rpm sudo rpm -i nidaqmxbase-cinterface-3.7.0-f0.i386.rpm sudo rpm -i --replacefiles nidaqmxbase-usb-support-3.7.0-f0.i386.rpm``
+
+  
