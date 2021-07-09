@@ -7,7 +7,7 @@ A python package based on PyTorch and NumPy to support the study of Dopant Netwo
 
 ## 1. Instructions ##
 
-You can find detailed instructions for the following topics on the [wiki]():
+In this wiki, you can find detailed instructions for the following topics:
 
 *  [Introduction](https://github.com/BraiNEdarwin/brains-py/wiki/A.-Introduction): Provides a general description behind the background of this project project. These instructions are strongly recommended for new students joining the research group.
 *  [Package description](https://github.com/BraiNEdarwin/brains-py/wiki/B.-Package-description): Gives more information on how the package is structured and the particular usage of files.
