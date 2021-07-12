@@ -19,12 +19,12 @@ In order to tune the output current(s) for a particular purpose, the device can 
 
 A single DNPU can be trained using the following algorithms:
 
-- **Genetic Algorithm**: In computer science and operations research, a genetic algorithm (GA) is a meta-heuristic inspired by the process of natural selection that belongs to the larger class of evolutionary algorithms (EA). Genetic algorithms are commonly used to generate high-quality solutions to optimization and search problems by relying on bio-inspired operators such as mutation, crossover and selection. This algorithm is suitable for experiments with reservoir computing [[3]](https://books.google.nl/books?hl=en&lr=&id=0eznlz0TF-IC&oi=fnd&pg=PP9&ots=shoJ1029Jc&sig=wZ2khjtK5Gf468MmMZ-xOxepr1M&redir_esc=y#v=onepage&q&f=false).
-- **Gradient Descent**: Gradient descent is a first-order iterative optimization algorithm for finding the minimum of a function. To find a local minimum of a function using gradient descent, one takes steps proportional to the negative of the gradient (or approximate gradient) of the function at the current point. If, instead, one takes steps proportional to the positive of the gradient, one approaches a local maximum of that function; the procedure is then known as gradient ascent [[4]](https://doi.org/10.1057/palgrave.jors.2600425).
+- **Genetic Algorithm**: In computer science and operations research, a genetic algorithm (GA) is a meta-heuristic inspired by the process of natural selection that belongs to the larger class of evolutionary algorithms (EA). Genetic algorithms are commonly used to generate high-quality solutions to optimization and search problems by relying on bio-inspired operators such as mutation, crossover and selection. This algorithm is suitable for experiments with reservoir computing [[2]](https://books.google.nl/books?hl=en&lr=&id=0eznlz0TF-IC&oi=fnd&pg=PP9&ots=shoJ1029Jc&sig=wZ2khjtK5Gf468MmMZ-xOxepr1M&redir_esc=y#v=onepage&q&f=false).
+- **Gradient Descent**: Gradient descent is a first-order iterative optimization algorithm for finding the minimum of a function. To find a local minimum of a function using gradient descent, one takes steps proportional to the negative of the gradient (or approximate gradient) of the function at the current point. If, instead, one takes steps proportional to the positive of the gradient, one approaches a local maximum of that function; the procedure is then known as gradient ascent [[3]](https://doi.org/10.1057/palgrave.jors.2600425).
 
 For a single DNPU, both algorithms can be applied in the following flavours:
 
-- **On-chip**: It enables to find adequate control voltages for a task measuring directly a hardware DNPU.
+- **On-chip**: It enables to find adequate control voltages for a task measuring directly a hardware DNPU. Gradient descent in materio is not yet fully implemented and supported on brains-py. More information about this technique can be found in [4].
 
 - **Off-chip**: More information about this technique can be found in [[1]](https://doi.org/10.1038/s41565-020-00779-y)[[2]](https://github.com/BraiNEdarwin/brainspy-smg). It consists of three main stages:
 
@@ -45,16 +45,38 @@ The off-chip training flavour simulates the input-to-output relationship of the 
 
 This framework enables to explore different mathematical operations, corresponding to circuit operations which can be applied to the outputs of DNPU models, helping to find different possible hardware designs for DNPU architectures.  Additionally, the framework helps to save models, and enables to seamlessly validate the results obtained on the different hardware setups by reproducing the information stored in these models.
 
+You can find more information on how to design multi-dnpu circuits on the [Package description](https://github.com/BraiNEdarwin/brains-py/wiki/B.-Package-description) and [User instructions and usage examples](https://github.com/BraiNEdarwin/brains-py/wiki/E.-User-Instructions-and-usage-examples). 
+
+## The brains-py repository family ##
+The brains-py code is divided into three main repositories, as represented in the image below.
+![Insert image](https://raw.githubusercontent.com/BraiNEdarwin/brains-py/master/doc/figures/packages.png)
+
+* [brains-py](https://github.com/BraiNEdarwin/brains-py): It is the main repository of the family. It provides a set of drivers to connect to different hardware setups that are based on [National Instruments](https://www.ni.com/) hardware, enabling to send and receive data from DNPU devices. The main purpose of this package is to help designing multi-DNPU hardware solutions using off-chip gradient descent techniques. By using pytorch nn.Module implementations as surrogate models, different multi-DNPU circuits can be tried on simulations, and validated on real hardware. The package includes an example of a gradient descent algorithm that can be used to find off-chip solutions on DNPU models. In addition, the package offers on-chip genetic algorithm for a single DNPU. It also offers several custom loss/fitness functions, and a set of utils to control waveforms, loading yaml configs, linear current-to-voltage transformations and creation of folders for experiments. This package heavily depends on having a surrogate model of a DNPU. This data is obtained using the brainspy-smg package.
+
+* [brainspy-smg](https://github.com/BraiNEdarwin/brainspy-smg): Stands for surrogate model generator (SMG). This package helps gathering the input-output relationship of the DNPU by generating an optimal input, based on sinusodial or triangular modulated input signals. The ratio of frequencies is made irrational by choosing frequencies that are proportional to the square root of prime numbers, guaranteeing a good coverage of the input voltage space and preventing any recurrence of voltage combinations. This is further explained on [1]. The brainspy-smg package also helps with the creation of a surrogate model out of this data, and the corresponding info dictionary that helps logging other features of the DNPU. Finally, the package also offers some utils to check the consistency of the DNPU data acquired as well as for testing IV curves of the device.
+
+* [brainspy-tasks](https://github.com/BraiNEdarwin/brainspy-tasks): It helps training DNPUs for two main benchmark tasks: boolean gates problem [5], and the [ring classification problem](https://playground.tensorflow.org/#activation=tanh&batchSize=10&dataset=circle&regDataset=reg-plane&learningRate=0.03&regularizationRate=0&noise=0&networkShape=4,2&seed=0.91752&showTestData=false&discretize=false&percTrainData=50&x=true&y=true&xTimesY=false&xSquared=false&ySquared=false&cosX=false&sinX=false&cosY=false&sinY=false&collectStats=false&problem=classification&initZero=false&hideText=false) [1][6]. It can help resolve these tasks using a genetic algorithm, for a single device off- or on-chip, or with gradient descent, for single or multiple devices using off-chip gradient descent. It is an example on how brains-py can be used to solve some benchmarking problems.   
+
 ## Hardware setups ##
 
+Brains-py can be installed on any computer for simulation purposes, following the [Installation instructions](https://github.com/BraiNEdarwin/brains-py/wiki/C.-Installation-Instructions). The only requirement to do simulations of single or multi DNPUs, is to have a surrogate model of a DNPU, which can be created using the surrogate model generator ([brainspy-smg](https://github.com/BraiNEdarwin/brainspy-smg)).
 
+On the other hand, brains-py can also be installed for measuring DNPU hardware. Such installation would enable to gather data for the surrogate model, and also to validate off-chip solutions found during simulations. Current setups require to have a National Instruments device for interacting with the DNPU circuits. Any device that is compatible with the nidaqmx should also be compatible with the drivers of this repository.
+
+We currently operate using differents setups with different instruments. Below, you can find a list of the setups, the National Instrument devices they are using, and the additional circuits they use.
+
+### Waveforms ###
 
 ## Bibliography ##
 
-[1] HCR Euler, MN Boon, JT Wildeboer, B van de Ven, T Chen, H Broersma, PA Bobbert, WG van der Wiel (2020). A Deep-Learning Approach to Realising Functionality in Nanoelectronic Devices. [https://doi.org/10.1038/s41565-020-00779-y](https://doi.org/10.1038/s41565-020-00779-y)
+[1] HC Ruiz Euler, MN Boon, JT Wildeboer, B van de Ven, T Chen, H Broersma, PA Bobbert, WG van der Wiel (2020). A Deep-Learning Approach to Realising Functionality in Nanoelectronic Devices. [https://doi.org/10.1038/s41565-020-00779-y](https://doi.org/10.1038/s41565-020-00779-y)
 
-[2] https://github.com/BraiNEdarwin/brainspy-smg
+[2] Mitchell, Melanie (1996). An Introduction to Genetic Algorithms. Cambridge, MA: MIT Press. [ISBN 9780585030944](https://books.google.nl/books?hl=en&lr=&id=0eznlz0TF-IC&oi=fnd&pg=PP9&ots=shoJ1029Jc&sig=wZ2khjtK5Gf468MmMZ-xOxepr1M&redir_esc=y#v=onepage&q&f=false)
 
-[3] Mitchell, Melanie (1996). An Introduction to Genetic Algorithms. Cambridge, MA: MIT Press. [ISBN 9780585030944](https://books.google.nl/books?hl=en&lr=&id=0eznlz0TF-IC&oi=fnd&pg=PP9&ots=shoJ1029Jc&sig=wZ2khjtK5Gf468MmMZ-xOxepr1M&redir_esc=y#v=onepage&q&f=false)
+[3] https://en.wikipedia.org/wiki/Gradient_descent
 
-[4] https://en.wikipedia.org/wiki/Gradient_descent
+[4] MN Boon1, HC Ruiz Euler, T Chen, B van de Ven, U Alegre Ibarra, PA. Bobbert, WG van der Wiel. Gradient descent in materio.  [https://arxiv.org/abs/2105.11233](https://arxiv.org/abs/2105.11233)
+
+[5] Chen, T., van Gelder, J., van de Ven, B., Amitonov, S. V., de Wilde, B., Euler, H. C. R., ... & van der Wiel, W. G. (2020). Classification with a disordered dopant-atom network in silicon. _Nature_, _577_(7790), 341-345. [https://doi.org/10.1038/s41586-019-1901-0](https://doi.org/10.1038/s41586-019-1901-0)
+
+[6] HCR Euler, U Alegre-Ibarra, B van de Ven, H Broersma, PA Bobbert and WG van der Wiel (2020). Dopant Network Processing Units: Towards Efficient Neural-network Emulators with High-capacity Nanoelectronic Nodes. https://arxiv.org/abs/2007.12371](https://arxiv.org/abs/2007.12371)
