@@ -34,3 +34,13 @@ Here are the steps for making these packages work:
     "autoDocstring.docstringFormat": "numpy"
 }
 ````
+
+The following warnings can be ignored by adding the following args to flake8:
+````
+--ignore=W503
+--ignore=W504
+````
+
+In order to add these args, click on the configurations (gear icon on the bottom left of visual studio), and then click on settings. You can find "flake8" on the search bar, and click on "add item", under the "Flake8 Args" section. Add each line individually.
+
+These rules have been disabled because they go against the PEP8 recommended style. More info [here](https://www.flake8rules.com/rules/W503.html).
