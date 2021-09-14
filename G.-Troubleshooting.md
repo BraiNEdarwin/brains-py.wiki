@@ -1,6 +1,7 @@
+# Troubleshooting
 This wiki page is dedicated to common troubleshooting problems that you might encounter while installing and using brains-py.
 
-# ImportError: DLL load failed while importing win32api: The specified module could not be found.
+## ImportError: DLL load failed while importing win32api: The specified module could not be found.
 
 The win32api library is needed in order to handle multi-threading on Windows machines. This is required in order to make sure that once a program starts sending data to the devices, using the driver, this can be stopped safely. 
 
