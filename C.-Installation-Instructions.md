@@ -49,7 +49,7 @@ It should return "True" if CUDA support is available.
 
 ## 4. Install brains-py package
 
-**3.1** go to the directory " **brains-py**", in the directory tree where you cloned the repository. Run the setup file. The setup file can be run with two flags: 'install' or 'develop'. If you intend to modify the code in any way in the future, perhaps adding a new feature, run the following command:
+**4.1** go to the directory " **brains-py**", in the directory tree where you cloned the repository. Run the setup file. The setup file can be run with two flags: 'install' or 'develop'. If you intend to modify the code in any way in the future, perhaps adding a new feature, run the following command:
 
 ``python setup.py develop``
 
@@ -59,22 +59,37 @@ If you are not planning to touch or modify the code of brains-py and you simply 
 
 ``python setup.py develop``
 
-**3.2** (Optional) If you require to install brainspy-tasks, go to the directory " **brainspy-tasks**" . Run the setup file with your custom flag:
+**4.2** (Optional) If you require to install brainspy-tasks, go to the directory " **brainspy-tasks**" . Run the setup file with your custom flag:
 
 ``python setup.py install`` 
 or 
 
 ``python setup.py develop``
 
-**3.3** (Optional) If you require to install brainspy-smg, go to the directory " **brainspy-smg**". Run the setup file with your custom flag:
+**4.3** (Optional) If you require to install brainspy-smg, go to the directory " **brainspy-smg**". Run the setup file with your custom flag:
 
 ``python setup.py install``
 or
 ``python setup.py develop``
 
+## 5. Development environment
+We recommend you to use the open source development environment of [Visual Studio Code](https://code.visualstudio.com/download) for python, which can be installed following the official [guide](https://code.visualstudio.com/docs/setup/setup-overview). For Ubuntu users, it is recommended to be installed using snap: ````sudo snap install --classic code````. We also recommend you to use an auto-formatter in order to follow PEP8. You can install several extensions that will help you with auto-formatting the code:
 
+ * Open your conda terminal and activate the environment (if you do not have it activated already):  ````conda activate bspy-instr````
+ * Install the auto-formatter packages from pip:
+	 * ````pip install autopep8````
+	 * ````pip install flake8````
+ * From the same terminal, Open Visual Studio Code with the command: ````code````
+ * Go to the extensions marketplace (Ctrl+Shift+X)
+ * Install the following extensions:
+	 * Python (Microsoft)
+	 * YAML (Red Hat)
+	 * Python-autopep8 (himanoa)
+	 * cornflakes-linter (kevinglasson)
+ * On Visual Studio Code, press Ctrl+Shif+P and write "Open Settings (JSON)". The configuration file should look like this:
+	 * Note: If you are using windows, you should add a line that points to your flake8 installation: ````"cornflakes.linter.executablePath": "C:/Users/Your_user/AppData/Local/Continuum/anaconda3/envs/Scripts/flake8.exe"````
 
-## 5. (Optional) Installation for National Instruments setups
+## 6. (Optional) Installation for National Instruments setups
 
 As further explained in the [Introduction](https://github.com/BraiNEdarwin/brains-py/wiki/A.-Introduction), this repository has been created to support different combinations of National Instruments (NI) products. If you are installing this repository on a new hardware setup, from scratch, you will also need to download install the drivers for the instruments. Particularly the NI-DAQmx. Although it is not strictly necessary, you can also [download](https://www.ni.com/nl-nl/support/downloads/software-products/download.labview.html#369643) and install Labview for Windows, Mac OS or Linux. 
 
@@ -82,7 +97,7 @@ If you are using a Windows operating system, you can simply [download](https://w
 
 If you are using a Linux operating system, you need to compile the packages yourself. You can find more information about which Linux distributions are supported [here](https://www.ni.com/nl-nl/support/documentation/compatibility/17/ni-daqmx-base-and-linux---os-x-compatibility.html). Follow these instructions, created by [MRPT.org](https://www.mrpt.org/NI_DAQmx_Base_in_openSUSE_64bit), to compile the packages (on OpenSUSE).
 
-**5.1 Prepare to build kernel sources **
+**6.1 Prepare to build kernel sources **
 
 You need a few packages to compile NI’s kernel driver module. Open a console, and execute:
 
@@ -101,7 +116,7 @@ make cloneconfig # Configure sources for kernel
 make modules_prepare # Prepare the headers for compilation
 ````
 
-**5.2 Install NI KAL **
+**6.2 Install NI KAL **
 
 NI KAL is National Instruments’ Kernel Abstraction Layer (KAL). It is required before installing NI DAQmx Base or any other NI stuff.
 
@@ -125,7 +140,7 @@ You should see something like:
 
 ``nikal 93934 0``
 
-**5.3 Install NI DAQmx Base**
+**6.3 Install NI DAQmx Base**
 
 Installing DAQmx Base in a 64bit OS is not officially supported by NI, so a few extra steps are required. Here is the recipe:
 
