@@ -71,6 +71,26 @@ The figure below, shows the representation of the points -0.7 V and 0.3 V as a w
 
 ![waveform](https://raw.githubusercontent.com/BraiNEdarwin/brains-py/master/doc/figures/waveform.png)
 
+### 5.2 Setup types
+
+The drivers of brains-py support different types of National Instruments setups, as listed below:
+
+- cDAQ to niDAQ: This setup works by sending a spiking signal through an extra connection channel (cable) to synchronise the sending of a signal from a CDAQ module, and its reception at a niDAQ instrument.
+  
+- cDAQ to cDAQ: These setups are composed of several cDAQ modules inserted in a cDAQ Chassis (rack). There are two types of setups:
+  
+  - Regular: This setup is connected to a PC, that controls the sending of signals.
+    
+  - Real-Time: This setup can run a real-time operating system, enabling to have stand-alone operations. The drivers of brains-py also support using a PC to send signals.
+    
+  
+  All of the drivers for national instruments have been created using the official nidaqmx library for python.
+  
+
+### 5.3 Amplification correction factor
+
+The output current of the DNPU device, is typically in a magnitude of nano-Amperes. It is typically passed through an operational amplifier, which amplifies the current and transforms it into a voltage [[5] (Supplementary Material)](https://doi.org/10.1038/s41586-019-1901-0%5D(https://doi.org/10.1038/s41586-019-1901-0)). In order to retrieve the original current value, the output that is read by the cDAQ or niDAQ modules needs to be multiplied by an amplification correction factor. This amplification is unique to each PCB circuit used for measuring the DNPU devices, and it can be calculated with the feedback resistance value of the operational amplifier as follows:
+
 ## Bibliography
 
 [1] HC Ruiz Euler, MN Boon, JT Wildeboer, B van de Ven, T Chen, H Broersma, PA Bobbert, WG van der Wiel (2020). A Deep-Learning Approach to Realising Functionality in Nanoelectronic Devices. [https://doi.org/10.1038/s41565-020-00779-y](https://doi.org/10.1038/s41565-020-00779-y)
