@@ -59,9 +59,9 @@ The brains-py code is divided into three main repositories, as represented in th
 
 Brains-py can be installed on any computer for simulation purposes, following the [Installation instructions](https://github.com/BraiNEdarwin/brains-py/wiki/C.-Installation-Instructions). The only requirement to do simulations of single or multi DNPUs, is to have a surrogate model of a DNPU, which can be created using the surrogate model generator ([brainspy-smg](https://github.com/BraiNEdarwin/brainspy-smg)).
 
-On the other hand, brains-py can also be installed for measuring DNPU hardware. Such installation would enable to gather data for the surrogate model, and also to validate off-chip solutions found during simulations. Current setups require to have a National Instruments device for interacting with the DNPU circuits. Any device that is compatible with the nidaqmx should also be compatible with the drivers of this repository.
+On the other hand, brains-py can also be installed for measuring DNPU hardware. Such installation would enable to gather data for the surrogate model, and also to validate off-chip solutions found during simulations. Current setups require to have a National Instruments device for interacting with the DNPU circuits. Any device that is compatible with the nidaqmx should also be compatible with the drivers of this repository. We currently operate using differents setups with different instruments. You can request a list of the used setups by contacting the supporters of this repository.
 
-We currently operate using differents setups with different instruments. Below, you can find a list of the setups, the National Instrument devices they are using, and the additional circuits they use.
+This section covers certain terms used for the setups, which is useful to understand when using the configurations for the drivers of brains-py.
 
 ### 5.1 Waveforms
 
