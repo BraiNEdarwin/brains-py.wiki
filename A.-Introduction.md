@@ -89,7 +89,7 @@ The drivers of brains-py support different types of National Instruments setups,
 
 ### 5.3 Amplification correction factor
 
-The output current of the DNPU device, is typically in a magnitude of nano-Amperes. It is typically passed through an operational amplifier, which amplifies the current and transforms it into a voltage [[5] (Supplementary Material)](https://doi.org/10.1038/s41586-019-1901-0%5D(https://doi.org/10.1038/s41586-019-1901-0)). In order to retrieve the original current value, the output that is read by the cDAQ or niDAQ modules needs to be multiplied by an amplification correction factor. This amplification is unique to each PCB circuit used for measuring the DNPU devices, and it can be calculated with the feedback resistance value of the operational amplifier as follows:
+The output current of the DNPU device, is typically in a magnitude of nano-Amperes. It is typically passed through an operational amplifier, which amplifies the current and transforms it into a voltage [[5] (Supplementary Material)](https://doi.org/10.1038/s41586-019-1901-0%5D(https://doi.org/10.1038/s41586-019-1901-0)). In order to retrieve the original current value, the output that is read by the cDAQ or niDAQ modules needs to be multiplied by an amplification correction factor. This amplification is unique to each PCB circuit used for measuring the DNPU devices, and it can be calculated with the feedback resistance value (R_f) of the operational amplifier, by multiplying the voltage by 1/R_f. It is assumed that the value coming out this operation is in nano-Amperes. If the real value would be calculated, it would have to be multiplied by 10^9.
 
 ## Bibliography
 
