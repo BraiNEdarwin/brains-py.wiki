@@ -67,7 +67,7 @@ We currently operate using differents setups with different instruments. Below, 
 
 Although experiments have been done at room temperature [[5]](https://doi.org/10.1038/s41586-019-1901-0), typical operation of DNPU devices is at 77 Kelvin. This requires a structure that holds the DNPU in a cryogenic liquid. This can make the device to be connected via long cables that are dipped into the liquid. The long cables can create some capacitive effects that can cause undesirable spikes on the device. In order to avoid sending signals with abrupt changes, and to ensure a safe operation, the use of waveforms is recommended. A waveform is a way of representing points that minimises the abrupt changes. A waveform consists of slopes and plateaus. In order to represent two voltage points (e.g. -0.7 V, 0.3 V) a slope is created from zero to the initial point (-0.7). Then, the point is maintained for an ammount of time with a plateau, then, another slope is created from -0.7 V to 0.3 V. Again, the value 0.3 V is maintained in a plateau, and finally, a slope reduces the voltage from 0.3 V to 0 V. The time used for the signal is dependent on the sampling frequency of the setup. It might be the case that some setups need more or less number of points at their max speed. It might also be that you are using a setup that requires no ramping and no plateaus.
 
-The figure below, shows the represention of the points -0.7 V and 0.3 V as a waveform with 30 points of slope length, and 30 points of plateau length.
+The figure below, shows the representation of the points -0.7 V and 0.3 V as a waveform with 30 points of slope length, and 30 points of plateau length.
 
 ![waveform](https://raw.githubusercontent.com/BraiNEdarwin/brains-py/master/doc/figures/waveform.png)
 
