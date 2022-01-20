@@ -24,7 +24,7 @@ If you are planning to add a new feature to this repository, please make sure th
 
 **1.1 Create** an environment (choose name, e.g. "bspy"):
 
-``conda create -n bspy python``
+``conda create -n bspy python==3.9.1``
 
 **1.2. Activate** the environment:
 
