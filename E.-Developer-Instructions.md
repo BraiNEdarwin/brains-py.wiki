@@ -5,9 +5,9 @@ The development will follow the Github fork-and-pull workflow. You can have a lo
 
 ## Development environment
 
-We recommend you to use the open source development environment of [Visual Studio Code](https://code.visualstudio.com/download) for python, which can be installed following the official [guide](https://code.visualstudio.com/docs/setup/setup-overview). For Ubuntu users, it is recommended to be installed using snap: ````sudo snap install --classic code````.
+We recommend you to use the open-source development environment of [Visual Studio Code](https://code.visualstudio.com/download) for python, which can be installed following the official [guide](https://code.visualstudio.com/docs/setup/setup-overview). For Ubuntu users, it is recommended to be installed using snap: ````sudo snap install --classic code````.
 
-This project follows PEP8 formatting and the NumPy style of documentation. In order to follow these we recommend you to use some packages and extensions. The formatter YAPF makes sure the code follows almost all PEP8 formatting rules. Any problems not fixed by YAPF will be detected by the linter flake8 and can be fixed manually. Flake8 also serves as a good general linter. Additionally mypy can be used to detect typing issues. Finally, a docstring generator helps with putting the documentation in the right format.
+This project follows PEP8 formatting and the NumPy style of documentation. In order to follow these, we recommend you to use some packages and extensions. The formatter YAPF makes sure the code follows almost all PEP8 formatting rules. Any problems not fixed by YAPF will be detected by the linter flake8 and can be fixed manually. Flake8 also serves as a good general linter. Additionally, mypy can be used to detect typing issues. Finally, a docstring generator helps with putting the documentation in the right format.
 
 Here are the steps for making these packages work:
 
@@ -29,18 +29,16 @@ Here are the steps for making these packages work:
     "python.linting.pylintEnabled": false,
     "python.linting.mypyEnabled": true,
     "python.linting.flake8Enabled": true,
+    "python.linting.flake8Args": [
+        "--max-line-length=120",
+        "--ignore=W503,W504,E126",
+    ],
     "editor.formatOnSave": true,
     "python.formatting.provider": "yapf",
     "autoDocstring.docstringFormat": "numpy"
 }
 ````
 
-The following warnings can be ignored by adding the following args to flake8:
-````
---ignore=W503
---ignore=W504
-````
-
-In order to add these args, click on the configurations (gear icon on the bottom left of visual studio), and then click on settings. You can find "flake8" on the search bar, and click on "add item", under the "Flake8 Args" section. Add each line individually.
+In order to add these args, click on the configurations (gear icon on the bottom left of visual studio), and then click on settings. You can find "flake8" on the search bar and click on "add item", under the "Flake8 Args" section. Add each line individually.
 
 These rules have been disabled because they go against the PEP8 recommended style. More info [here](https://www.flake8rules.com/rules/W503.html).
