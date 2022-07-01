@@ -1,26 +1,65 @@
 ## 3. User instructions ##
 
+This library is intended to be used as an extension of the pytorch library. The user is meant to create its own model architectures that are children of pytorch's torch.nn.Module. 
 
-
- *   [![Tools](https://img.shields.io/badge/brainspy-smg-darkblue.svg)](https://github.com/BraiNEdarwin/brainspy-smg): Library for creating surrogate models of devices.
- *   [![Theory](https://img.shields.io/badge/brainspy-tasks-lightblue.svg)](https://github.com/BraiNEdarwin/brainspy-tasks) An example library on the usage of brains-py for simple tasks such as VC-Dimension or the Ring classifier.
-
-![Insert image](https://raw.githubusercontent.com/BraiNEdarwin/brains-py/master/doc/figures/packages.png)
-
-
+These own custom models enable the use of any standard class defined in torch.nn, but it also enables to use Processor classes, that represent dopant-network devices. 
 
 ### 1.3 Processors ###
 
-The processor is the key unit for this package. It enables to seamlessly use Hardware or Software (Simulation) based  DNPUs. The structure of the processors is as follows:
+The processor is the key unit for this package. It represents a dopant-network device, which can have a different number of activation electrodes. The main benefit of using a processor is that it can represent the behavior of a dopant network either as a simulation or directly in hardware, by measuring the device in real-time. If considered a black box, with only inputs and outputs, the Processor would behave exactly the same when using a simulation or a hardware circuit. This comes very handily for designing different types of dopant-network-based circuits, as several simulations of dopant-network devices can be used and connected together in simulations. This custom model representing several dopant-network simulations can be seamlessly validated on hardware, by simply calling the hw_eval function. No further changes in software are required but this call. The processor does not have any learnable parameters, when in software simulation mode, it simply maps the input-output relationship of the device, when in hardware mode, it behaves in the same way. 
 
-* **DNPU**: is the main processing unit, which contains several control voltages declared as learnable parameters.
-* **Processor**: Each DNPU contains a processor. This class enables to seamlessly handle changes of processor form Hardware to Software or vice versa. To change the processor of a DNPU simply call the hw_eval function with a new processor instance or configurations dictionary.
-  * **Software processor** (SurrogateModel): It is a deep neural network with information about the  control voltage ranges, the amplification of the device and relevant noise simulations that it may have.
+In order to initialise a processor as hardware, the following instructions can be followed:
+`processor_configs = {
+    "processor_type" : 'cdaq_to_cdaq', # There are four different processor types: 'simulation', 'cdaq_to_cdaq', 'cdaq_to_nidaq', 'simulation_debug'. The first 
+    'input_indices': [3,6], # It specifies what indices will be taken as data input. These correspond to the indices of the activation channels inside the instruments setup configuration. 
+    'waveform': { # The waveform determines the number of points that will be used to represent a single point. More information about waveforms can be found at Section 5.1 Waveforms: https://github.com/BraiNEdarwin/brains-py/wiki/A.-Introduction
+        'plateau_length' : 30, 
+        'slope_length' : 30
+    }
+}
+configs['processor'] = processor_configs
+
+driver_configs = {
+        'inverted_output': True, # Whether if the op-amp circuit to amplify the output of the DNPU applies an inversion or not.
+        'amplification': [41], # Indicates the amplification correction factor that will be applied to obtain the real current measurement from the setup. More information about this can be found in Section 5.3 of the introduction of brains-py wiki: https://github.com/BraiNEdarwin/brains-py/wiki/A.-Introduction
+        'instruments_setup':{ 
+            'multiple_devices': False, # Indicates whether if the setup is using a PCB with multiple devices or not.
+            'trigger_source': 'cDAQ1/segment1', # Triggering signal to be sent for reading synchronisation. You can check for this signal for your setup on the NIMax app.
+            'average_io_point_difference': True, # If number of points read from the device is different from the number of points written to the device due to a difference in their
+                                                # sampling frequencies, this variable indicates if there should be an averaging so that the input and output have the same length.
+            'activation_instrument': 'cDAQ1Mod3', # Main module used for sending voltage signals to the DNPU 
+            'activation_sampling_frequency': 1000, # Number of samples that will be written to the DNPU in one second.
+            'activation_channels': [6,0,1,5,2,4,3], # Channels of the module that will be used for sending signals the device. 
+            'activation_voltage_ranges': # Maximum minimum and maximum voltage ranges that will be allowed to be sent to the DNPU, per electrode. Dimensions (Electrode_no, 2)
+              [
+                [-0.7,1.2],[-0.3,0.4],[-0.7,1.2],[-0.8,1.1],[-0.6,1.1],[-0.3,0.5],[-0.7,1.1]
+              ],
+            'readout_instrument': 'cDAQ1Mod4', # Main module used for receiving voltage signals from the DNPU (after the op-amp) 
+            'readout_sampling_frequency': 1000, # Number of samples that will be read from the DNPU in one second
+            'readout_channels': [0], # Channels of the module that will be used for reading signals from the device. 
+            'activation_channel_mask': [1, 1, 1, 1, 1, 1, 1] # Whether if all the channels connected to the device electrodes would be used or not. 1 for enabling its use, 0 for disabling it. When disabled, the channels will not be declared.
+        }
+    
+    }
+
+configs['processor']['driver'] = driver_configs
+
+processor = Processor(configs)
+
+`
+
+* **Processor**: Each DNPU contains a processor. This class enables to seamlessly handle internal changes in processors from Hardware to Software or vice versa. To change the processor of a DNPU simply call the hw_eval function with a new processor instance or corresponding configurations dictionary.
+  * **Software processor** (SurrogateModel): It is a deep neural network (with frozen weights) that provides information about the control voltage ranges, the amplification of the device, and relevant noise simulations that it may have. In this way, the same effects
   * **Hardware processor**: It establishes a connection (for a single, or multiple hardware DNPUs) with one of the following National Instruments measurement devices:
     * CDAQ-to-NiDAQ
     * CDAQ-to-CDAQ
       * With a regular rack
       * With a real time rack
+
+
+However, internally, it will either use a neural network with the weights frozen, representing the input to output r It enables to seamlessly use Hardware or Software (Simulation) based  DNPUs. The structure of the processors is as follows:
+
+* **DNPU**: is the main processing unit, which contains several control voltages declared as learnable parameters.
 
 You can also find additional information here:
 
