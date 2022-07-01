@@ -170,7 +170,7 @@ dnpu = DNPUBatchNorm(processor, data_input_indices=[[2,3,4]]) # A single dopant-
 ```
 
 ## 4 DNPUConv2d ##
-This class imitates the 2d convolution operation using several DNPUs as kernels. The initialisation is the same as the DNPU and the convolution class from Pytorch's official documentation [Conv2d](https://pytorch.org/docs/stable/generated/torch.nn.Conv2d.html)
+This class imitates the 2d convolution operation using several DNPUs as kernels. Since it is a child of DNPU it also enables the addition of a linear transformation, as well as regularisation or constriction of voltages. The initialisation is the same as the DNPU and the convolution class from Pytorch's official documentation [Conv2d](https://pytorch.org/docs/stable/generated/torch.nn.Conv2d.html)
 
 ```
 input_list = [[2, 3, 4]] * self.nr_nodes
