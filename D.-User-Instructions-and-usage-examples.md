@@ -57,7 +57,6 @@ In order to initialise a processor as a software simulation, the following instr
 
 ```
 model_data = torch.load('training_data.pt', map_location=TorchUtils.get_device()) # Mapping location allows for loading the data into current device type (cpu or cuda). If models are trained using GPU and need to be used in a cpu-only computer, this line is needed.
-
 ```
 Then, the processor can be loaded in a similar way to how it is done for hardware.
 ```
