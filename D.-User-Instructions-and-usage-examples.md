@@ -6,7 +6,20 @@ These own custom models enable the use of any standard class defined in torch.nn
 
 ### 1.3 Processors ###
 
-The processor is the key unit for this package. It represents a dopant-network device, which can have a different number of activation electrodes. The main benefit of using a processor is that it can represent the behavior of a dopant network either as a simulation or directly in hardware, by measuring the device in real-time. If considered a black box, with only inputs and outputs, the Processor would behave exactly the same when using a simulation or a hardware circuit. This comes very handily for designing different types of dopant-network-based circuits, as several simulations of dopant-network devices can be used and connected together in simulations. This custom model representing several dopant-network simulations can be seamlessly validated on hardware, by simply calling the hw_eval function. No further changes in software are required but this call. The processor does not have any learnable parameters, when in software simulation mode, it simply maps the input-output relationship of the device, when in hardware mode, it behaves in the same way. 
+The processor is the key unit for this package. It represents a dopant-network device, which can have a different number of activation electrodes. The main benefit of using a processor is that it can represent the behavior of a dopant network either as a simulation or directly in hardware, by measuring the device in real-time. If considered a black box, with only inputs and outputs, the Processor would behave exactly the same when using a simulation or a hardware circuit. This comes very handily for designing different types of dopant-network-based circuits, as several simulations of dopant-network devices can be used and connected together in simulations. This custom model representing several dopant-network simulations can be seamlessly validated on hardware, by simply calling the hw_eval function. No further changes in software are required but this call. The processor does not have any learnable parameters, when in software simulation mode, it simply maps the input-output relationship of the device, when in hardware mode, it behaves in the same way. As it can be observed in the image below, the processor can either contain an instance of a SurrogateModel (SoftwareProcessor) or a HardwareProcessor. Since there are several differences between these two classes, the Processor class does the required modifications in such a way that they can be seen from the outside of the black box as acting in the same way. The main difference comes from the need of creating waveforms, as further explained in the introduction of the Wiki. The waveforms use plateaus and slopes, to avoid damaging devices. However, this might slow the process when using surrogate models, so it can be avoided in these cases. 
+
+**The usage of Processor is recommended for experiments where only hardware measurements are expected, with no learning involved. **
+
+* **Processor**: Each DNPU contains a processor. This class enables to seamlessly handle internal changes in processors from Hardware to Software or vice versa. To change the processor of a DNPU simply call the hw_eval function with a new processor instance or corresponding configurations dictionary. With regard to waveforms, it will create the plateaus of the waveform before passing them to either the SurrogateModel or the HardwareProcessor, as this is a common requirement for both of them. 
+* **Hardware processor**: It establishes a connection (for a single, or multiple hardware DNPUs) with one of the following National Instruments measurement devices:
+    * CDAQ-to-NiDAQ
+    * CDAQ-to-CDAQ
+It has been designed in such a way, that it enables to easily develop other hardware modules if required, and the HardwareProcessor would behave in the exact same way. The module expects that the input has already been plateaued, and creates the ramps, required for not damaging the device.  
+  * **Software processor** (SurrogateModel): It is a deep neural network (with frozen weights) that provides information about the control voltage ranges, the amplification of the device, and relevant noise simulations that it may have. The hardware output is expected to be in nano-Amperes. Therefore, in order to be able to read it, it is amplified. The surrogate model can add an amplification correction factor so that the original output in nano-Amperes is received. The software processor also allows adding noise effects to the output, so that more similar outputs to those of the device can be simulated. Note that the software processor does not create any ramps, as this is not needed, and speeds up the process of reading from the device. The input is already plateaued, but if no noise measurements are applied, a plateau of 1 would be faster. 
+
+You can also find additional information here:
+
+* [Configuration files](https://github.com/BraiNEdarwin/brains-py/blob/master/doc/CONFIGURATION_FILES.md)
 
 ### 1.3.1 Example: Initialise a Processor as Hardware ###
 In order to initialise a processor as hardware, the following code can be used. First, configurations need to be defined:
@@ -85,22 +98,7 @@ Similarly, it can be brought back to software as follows:
 processor.swap(sw_processor_configs, model_data['info'], model_data['model_state_dict'])
 ```
 
+### 1.4 DNPU ###
 
-* **Processor**: Each DNPU contains a processor. This class enables to seamlessly handle internal changes in processors from Hardware to Software or vice versa. To change the processor of a DNPU simply call the hw_eval function with a new processor instance or corresponding configurations dictionary.
-  * **Software processor** (SurrogateModel): It is a deep neural network (with frozen weights) that provides information about the control voltage ranges, the amplification of the device, and relevant noise simulations that it may have. In this way, the same effects
-  * **Hardware processor**: It establishes a connection (for a single, or multiple hardware DNPUs) with one of the following National Instruments measurement devices:
-    * CDAQ-to-NiDAQ
-    * CDAQ-to-CDAQ
-      * With a regular rack
-      * With a real time rack
-
-
-However, internally, it will either use a neural network with the weights frozen, representing the input to output r It enables to seamlessly use Hardware or Software (Simulation) based  DNPUs. The structure of the processors is as follows:
-
-* **DNPU**: is the main processing unit, which contains several control voltages declared as learnable parameters.
-
-You can also find additional information here:
-
-* [Configuration files](https://github.com/BraiNEdarwin/brains-py/blob/master/doc/CONFIGURATION_FILES.md)
-
+The main aim of the Processor class, is to handle the differences between HardwareProcessor and SurrogateModel (SofwareProcessor) classes, such that it seamlessly can work with both of them. It is recommended t
   
