@@ -21,7 +21,7 @@ You can also find additional information here:
 
 * [Configuration files](https://github.com/BraiNEdarwin/brains-py/blob/master/doc/CONFIGURATION_FILES.md)
 
-### 3.3.1 Example: Initialise a Processor as Hardware ###
+### 1.1 Example: Initialise a Processor as Hardware ###
 In order to initialise a processor as hardware, the following code can be used. First, configurations need to be defined:
 ```
 hw_processor_configs = {
@@ -98,11 +98,11 @@ Similarly, it can be brought back to software as follows:
 processor.swap(sw_processor_configs, model_data['info'], model_data['model_state_dict'])
 ```
 
-## 1.2 DNPU ##
+## 2 DNPU ##
 
 The main aim of the Processor class is to handle the differences between HardwareProcessor and SurrogateModel (SofwareProcessor) classes, such that it seamlessly can work with both of them. The DNPU also adds some of the inputs to the activation electrodes as learnable parameters, as these would be the control voltages that need to be learned using the simulation process. Apart from this, the DNPU class also allows to declare an array of dopant-network devices in a time-multiplexing fashion (using the same processor). In this way, the behaviour of several dopant-network units in a row can be simulated. 
 
-### 3.4.1 Example: Initialise a DNPU ###
+### 2.1 Example: Initialise a DNPU ###
 
 A DNPU representing a single dopant-network, with data input indices at electrodes 2 and 3 (from 0 to 6), can be declared as follows:
 ```
@@ -118,7 +118,7 @@ result = dnpu(x)
 ```
 The shape of the result will be (batch_size, readout_electrodes * number of dopant-networks). In this case (128,1).
 
-### 3.4.2 Example: Initialise a DNPU with multiple time-multiplexed dopant-networks ###
+### 2.2 Example: Initialise a DNPU with multiple time-multiplexed dopant-networks ###
 A DNPU representing a single dopant-network, with data input indices at electrodes 2 and 3 (from 0 to 6), and another dnpu with data input electrode indices 4 and 5 can be declared as follows:
 ```
 # A processor is declared as explained in 3.3.2
@@ -141,7 +141,7 @@ dnpu = DNPU(processor, data_input_indices=[[2,3],[2,3],[2,3]]) # Three dopant-ne
 dnpu = DNPU(processor, data_input_indices=[[2,3],[4,5],[1,2],[1,2]]) # Four dopant-network with different data input indices each
 dnpu = DNPU(processor, data_input_indices=[[2,3]]*100) # A hundred dopant-networks with the same input indices
 ```
-### 3.4.3 Adding a linear transformation ###
+### 2.3 Adding a linear transformation ###
 Devices are trained with certain activation electrode voltage ranges.  Sometimes dopant-network devices work better when taking advantage of the whole range in which they were trained (as this range is typically chosen based on their optimal IV curves). For this reason it is useful to perform a linear transformation between the inputs and these ranges, but this can be a difficult task, given that each electrode can have its own range, and different electrodes can be selected as data input electrodes. In order to solve this problem, the range values are stored in the info dictionary, and loaded at Processor and DNPU classes. In this way, a linear transformation can be added for a given DNPU layer. In this case, the user of the library only needs to provide the ranges of the input to the DNPU, and it will automatically perform a linear transformation to the input voltage ranges of those electrodes. In order to activate the linear transformation, a simple function can be called after the instantiation of a DNPU. 
 
 ```
@@ -152,7 +152,7 @@ The use of the linear transformation can also be removed by calling:
 ```
 dnpu.remove_input_transform() 
 ```
-### 3.4.4 Forcing the control voltages to stay within their range ###
+### 2.4 Forcing the control voltages to stay within their range ###
 It can also be useful during training to force the control voltages to be within the ranges in which it was trained, as solutions outside those ranges might not be reproducible in hardware, maybe because of inaccurately extrapolated results, or because of hardware setup limitations such as clipping. 
 
 There are two main techniques for this. One is to call the regularizer() function, which sums the quantity of all control voltages that are outside the ranges. This can be added to the loss function, in a similar way to how it is done for L1 or L2 regularization. Note that this method might not strictly choose values within the ranges. In order to force ranges, the constraint_control_voltages() function can be called after the optimizer step. 
@@ -160,5 +160,5 @@ There are two main techniques for this. One is to call the regularizer() functio
 **Note that when creating more advanced modules using several DNPU instances, a custom regularizer or constraint_control_voltages function might be needed**
 
 
-## 3.5 DNPUBatchNorm ##
-## 3.6 DNPUConv2d ##
+## 3 DNPUBatchNorm ##
+## 4 DNPUConv2d ##
