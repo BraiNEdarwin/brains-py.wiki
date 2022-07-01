@@ -4,8 +4,8 @@ The library is divided into three main parts:
 * Processors: Main package for handling all related simulations and hardware measurements of dopant-networks
 * Algorithms: It provides different default algorithms for brains-py, that already add several features that are particular to dopant-networks. However, for more advanced tasks, it is recommended that the users develop their own gradient descent algorithms. 
 * Utils: A set of classes to provide support in useful tasks that are typically required when using the library.
-
 ## 1 Processors ##
+## 1.1 Processor ##
  The processor is the key unit for this package. It represents a dopant-network device, which can have a different number of activation electrodes. The main benefit of using a processor is that it can represent the behavior of a dopant network either as a simulation or directly in hardware, by measuring the device in real-time. If considered a black box, with only inputs and outputs, the Processor would behave exactly the same when using a simulation or a hardware circuit. This comes very handily for designing different types of dopant-network-based circuits, as several simulations of dopant-network devices can be used and connected together in simulations. This custom model representing several dopant-network simulations can be seamlessly validated on hardware, by simply calling the hw_eval function. No further changes in software are required but this call. The processor does not have any learnable parameters, when in software simulation mode, it simply maps the input-output relationship of the device, when in hardware mode, it behaves in the same way. As it can be observed in the image below, the processor can either contain an instance of a SurrogateModel (SoftwareProcessor) or a HardwareProcessor. Since there are several differences between these two classes, the Processor class does the required modifications in such a way that they can be seen from the outside of the black box as acting in the same way. The main difference comes from the need of creating waveforms, as further explained in the introduction of the Wiki. The waveforms use plateaus and slopes, to avoid damaging devices. However, this might slow the process when using surrogate models, so it can be avoided in these cases. 
 
 **The usage of Processor is recommended for experiments where only hardware measurements are expected, with no learning involved. Also, the declaration of a processor is required for instantiating more advanced units such as the DNPU, DNPUBatchNorm, or DNPUConv2d (explained below)**
@@ -21,7 +21,7 @@ You can also find additional information here:
 
 * [Configuration files](https://github.com/BraiNEdarwin/brains-py/blob/master/doc/CONFIGURATION_FILES.md)
 
-### 1.1 Example: Initialise a Processor as Hardware ###
+### 1.1.1 Example: Initialise a Processor as Hardware ###
 In order to initialise a processor as hardware, the following code can be used. First, configurations need to be defined:
 ```
 hw_processor_configs = {
@@ -64,7 +64,7 @@ Second, the processor can be directly initialised as:
 processor = Processor(hw_processor_configs)
 ```
 
-### 1.2 Example: Initialise a Processor as Software ###
+### 1.1.2 Example: Initialise a Processor as Software ###
 In order to initialise a processor as a software simulation, the following instructions can be followed. In this case the weights that represent the input-output relationship of the dopant network need to be loaded. For this, a surrogate model needs to be trained. For learning how to train a surrogate model, follow the instructions in Jupiter notebooks.
 
 ```
@@ -88,7 +88,7 @@ Finally, the processor can be loaded as follows:
 ```
 processor = Processor(sw_processor_configs, model_data['info'], model_data['model_state_dict'])
 ```
-### 1.3 Example: Swapping processors ###
+### 1.1.3 Example: Swapping processors ###
 After a processor is initialised, it can be easily swapped from hardware to software as follows:
 ```
 processor.swap(hw_processor_configs)
@@ -98,7 +98,7 @@ Similarly, it can be brought back to software as follows:
 processor.swap(sw_processor_configs, model_data['info'], model_data['model_state_dict'])
 ```
 
-## 2 DNPU ##
+## 1.2 DNPU ##
 
 The main aim of the Processor class is to handle the differences between HardwareProcessor and SurrogateModel (SofwareProcessor) classes, such that it seamlessly can work with both of them. The DNPU also adds some of the inputs to the activation electrodes as learnable parameters, as these would be the control voltages that need to be learned using the simulation process. Apart from this, the DNPU class also allows to declare an array of dopant-network devices in a time-multiplexing fashion (using the same processor). In this way, the behaviour of several dopant-network units in a row can be simulated. 
 
@@ -160,7 +160,7 @@ There are two main techniques for this. One is to call the regularizer() functio
 **Note that when creating more advanced modules using several DNPU instances, a custom regularizer or constraint_control_voltages function might be needed**
 
 
-## 3 DNPUBatchNorm ##
+## 1.3 DNPUBatchNorm ##
 This class is just a child of brainspy.processors.dnpu.DNPU class that adds a batch normalisation layer after the
 output. This is useful to normalise the output current of a DNPU for resolving a particular task. Normalised values can be passed through a sigmoid function, allowing output value ranges to be within 0 and 1, and therefore, they can be linearly mapped to the input ranges of the dopant-network data input electrodes of the next layer.
 
@@ -169,7 +169,7 @@ The initialisation parameters are the same as those of the DNPU, but with the pa
 dnpu = DNPUBatchNorm(processor, data_input_indices=[[2,3,4]]) # A single dopant-network with three data input indices
 ```
 
-## 4 DNPUConv2d ##
+## 1.4 DNPUConv2d ##
 This class imitates the 2d convolution operation using several DNPUs as kernels. Since it is a child of DNPU it also enables the addition of a linear transformation, as well as regularisation or constriction of voltages. The initialisation is the same as the DNPU and the convolution class from Pytorch's official documentation [Conv2d](https://pytorch.org/docs/stable/generated/torch.nn.Conv2d.html)
 
 ```
