@@ -252,8 +252,7 @@ optimizer = brainspy.manager.get_optimizer(model,configs)
 
 Finally, the training function can be called with the manager, and used with the variables that were just declared.
 ```
-configs = {'epochs': 100, # Number of iterations that the algorithm will use
-           'stop_threshold' = 0.9} # Threshold at which the fitness function will stop, in order to enable faster training
+configs = {'stop_threshold' = 0.9} # Threshold at which the fitness function will stop, in order to enable faster training
 
 ga_trainer = manager.get_algorithm('genetic')
 
@@ -266,8 +265,44 @@ This flavour is supported to train devices off-chip. First a surrogate model of 
 
 There also exists support for on-chip gradient descent training, but it has not been made public, as it is in the process of provisional patenting. If you are interested in having this flavour, you can contact Unai Alegre-Ibarra and Mark Boon. 
    
+## 2.1.1 Example: Usage of gradient descent algorithm ##
+You can create your dataloaders as regular PyTorch dataloaders are created. You can find more information at PyTorch's original data loading [tutorial](https://pytorch.org/tutorials/beginner/basics/data_tutorial.html). 
+```
+train_loader = torch.utils.data.DataLoader(my_dataset,
+                                       batch_size=256,
+                                       shuffle=True)
+val_loader = torch.utils.data.DataLoader(val_dataset,
+                                       batch_size=256,
+                                       shuffle=False)
+dataloaders = [train_loader, val_loader
+```
+The loss function can be loaded from any of PyTorch's _Loss class.
+```
+criterion = torch.nn.MSELoss()
+```
+As well as from the manager, for custom loss functions such as the fisher one.
+```
+criterion = brainspy.manager.get_criterion('fisher')
+```
+For the optimizer any pytorch Optimizer can be used, for example:
+```
+model = CustomDNPUModel()
+optimizer = torch.optim.Adam(model.parameters())
+```
 
-The genetic algorithm 
+Finally, the training function can be called with the manager, and used with the variables that were just declared.
+```
+
+configs = {'epochs' = 100,# Number of times that the training algorithm will go through the whole dataset
+           'constraint_control_voltages' = 'clip', # It can be either 'regul' or 'clip'. Go to 2.4 for more information.
+} 
+
+gd_trainer = manager.get_algorithm('gradient')
+
+gd_trainer(model, dataloaders, criterion, optimizer, configs)
+```
+
+
 # 3 Utils #
 ## 3.1 IO ##
 This file enables to load and save .yaml formatted files. This is useful for loading several configurations from files, instead of having to create dictionaries manually each time. 
