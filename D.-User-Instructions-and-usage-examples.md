@@ -45,30 +45,28 @@ driver_configs = {
     }
 
 configs['processor']['driver'] = driver_configs
-
 ```
 Second, the processor can be directly initialised as:
 
 ```
 processor = Processor(configs)
-
 ```
 
 ### 1.3.2 Example: Initialise a Processor as Software ###
 In order to initialise a processor as a software simulation, the following instructions can be followed. In this case the weights that represent the input-output relationship of the dopant network need to be loaded. For this, a surrogate model needs to be trained. For learning how to train a surrogate model, follow the instructions in Jupiter notebooks.
 
 ```
-        model_data = torch.load('training_data.pt',
-                                map_location=TorchUtils.get_device())
+model_data = torch.load('training_data.pt', map_location=TorchUtils.get_device()) # Mapping location allows for loading the data into current device type (cpu or cuda). If models are trained using GPU and need to be used in a cpu-only computer, this line is needed.
+
 ```
 Then, the processor can be loaded in a similar way to how it is done for hardware.
 ```
 processor_configs = {
     "processor_type": 'simulation', # There are four different processor types: 'simulation', 'cdaq_to_cdaq', 'cdaq_to_nidaq', 'simulation_debug'.  In this case, we are using a processor for simulation purposes
 
-    'input_indices': [3, 6], # It specifies what indices will be taken as data input. These correspond to the indices of the activation channels inside the instruments setup configuration.
+    'input_indices': [3, 6], # It specifies what indices will be taken as data input. These correspond to the indices of the activation channels inside the instrument's setup configuration.
     
-    'waveform': {  # The waveform determines the number of points that will be used to represent a single point. More information about waveforms can be found in Section 5.1 Waveforms: https://github.com/BraiNEdarwin/brains-py/wiki/A.-Introduction . In this case, since it is only a simulation, a single plateau and slope length are selected. Longer plateaus can be selected in the simulation if other effects such as noise wnat to be simulated. The longer the plateaus and slopes, the slower the experiment will be.
+    'waveform': {  # The waveform determines the number of points that will be used to represent a single point. More information about waveforms can be found in Section 5.1 Waveforms: https://github.com/BraiNEdarwin/brains-py/wiki/A.-Introduction . In this case, since it is only a simulation, a single plateau and slope length are selected. Longer plateaus can be selected in the simulation if other effects such as noise want to be simulated. The longer the plateaus and slopes, the slower the experiment will be.
         'plateau_length': 1,
         'slope_length': 0
     }
@@ -76,7 +74,11 @@ processor_configs = {
 configs['processor'] = processor_configs
 ```
 
-Finally, the processor can be loaded 
+Finally, the processor can be loaded as follows:
+```
+processor = Processor(configs, model_data['info'], model_data['model_state_dict'])
+```
+
 * **Processor**: Each DNPU contains a processor. This class enables to seamlessly handle internal changes in processors from Hardware to Software or vice versa. To change the processor of a DNPU simply call the hw_eval function with a new processor instance or corresponding configurations dictionary.
   * **Software processor** (SurrogateModel): It is a deep neural network (with frozen weights) that provides information about the control voltage ranges, the amplification of the device, and relevant noise simulations that it may have. In this way, the same effects
   * **Hardware processor**: It establishes a connection (for a single, or multiple hardware DNPUs) with one of the following National Instruments measurement devices:
