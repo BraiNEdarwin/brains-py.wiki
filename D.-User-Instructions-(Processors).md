@@ -148,5 +148,9 @@ Devices are trained with certain activation electrode voltage ranges.  Sometimes
 dnpu = DNPU(processor, data_input_indices=[[2,3,4]]) # A single dopant-network with three data input indices
 dnpu.add_input_transform([-1,1]) # This particular transform will take input values in a range from -1 to 1, and automatically translate them to the corresponding voltage ranges of electrodes 2, 3 and 4.
 ```
+The use of the linear transformation can also be removed by calling:
+```
+dnpu.remove_input_transform() 
+```
 ## 3.5 DNPUBatchNorm ##
 ## 3.6 DNPUConv2d ##
