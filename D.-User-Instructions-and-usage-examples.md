@@ -11,7 +11,7 @@ The processor is the key unit for this package. It represents a dopant-network d
 ### 1.3.1 Example: Initialise a Processor as Hardware ###
 In order to initialise a processor as hardware, the following code can be used. First, configurations need to be defined:
 ```
-processor_configs = {
+hw_processor_configs = {
     "processor_type" : 'cdaq_to_cdaq', # There are four different processor types: 'simulation', 'cdaq_to_cdaq', 'cdaq_to_nidaq', 'simulation_debug'. 
     'input_indices': [3,6], # It specifies what indices will be taken as data input. These correspond to the indices of the activation channels inside the instruments setup configuration. 
     'waveform': { # The waveform determines the number of points that will be used to represent a single point. More information about waveforms can be found at Section 5.1 Waveforms: https://github.com/BraiNEdarwin/brains-py/wiki/A.-Introduction
@@ -19,7 +19,6 @@ processor_configs = {
         'slope_length' : 30
     }
 }
-configs['processor'] = processor_configs 
 
 driver_configs = {
         'inverted_output': True, # Whether if the op-amp circuit to amplify the output of the DNPU applies an inversion or not.
@@ -44,12 +43,12 @@ driver_configs = {
     
     }
 
-configs['processor']['driver'] = driver_configs
+hw_processor_configs['driver'] = driver_configs
 ```
 Second, the processor can be directly initialised as:
 
 ```
-processor = Processor(configs)
+processor = Processor(hw_processor_configs)
 ```
 
 ### 1.3.2 Example: Initialise a Processor as Software ###
@@ -60,7 +59,7 @@ model_data = torch.load('training_data.pt', map_location=TorchUtils.get_device()
 ```
 Then, the processor can be loaded in a similar way to how it is done for hardware.
 ```
-processor_configs = {
+sw_processor_configs = {
     "processor_type": 'simulation', # There are four different processor types: 'simulation', 'cdaq_to_cdaq', 'cdaq_to_nidaq', 'simulation_debug'.  In this case, we are using a processor for simulation purposes
 
     'input_indices': [3, 6], # It specifies what indices will be taken as data input. These correspond to the indices of the activation channels inside the instrument's setup configuration.
@@ -70,13 +69,22 @@ processor_configs = {
         'slope_length': 0
     }
 }
-configs['processor'] = processor_configs
 ```
 
 Finally, the processor can be loaded as follows:
 ```
-processor = Processor(configs, model_data['info'], model_data['model_state_dict'])
+processor = Processor(sw_processor_configs, model_data['info'], model_data['model_state_dict'])
 ```
+### 1.3.3 Example: Swapping processors ###
+After a processor is initialised, it can be easily swapped from hardware to software as follows:
+```
+processor.swap(hw_processor_configs)
+```
+Similarly, it can be brought back to software as follows:
+```
+processor.swap(sw_processor_configs, model_data['info'], model_data['model_state_dict'])
+```
+
 
 * **Processor**: Each DNPU contains a processor. This class enables to seamlessly handle internal changes in processors from Hardware to Software or vice versa. To change the processor of a DNPU simply call the hw_eval function with a new processor instance or corresponding configurations dictionary.
   * **Software processor** (SurrogateModel): It is a deep neural network (with frozen weights) that provides information about the control voltage ranges, the amplification of the device, and relevant noise simulations that it may have. In this way, the same effects
