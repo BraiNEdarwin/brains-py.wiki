@@ -161,4 +161,26 @@ There are two main techniques for this. One is to call the regularizer() functio
 
 
 ## 3 DNPUBatchNorm ##
+This class is just a child of brainspy.processors.dnpu.DNPU class that adds a batch normalisation layer after the
+output. This is useful to normalise the output current of a DNPU for resolving a particular task. Normalised values can be passed through a sigmoid function, allowing output value ranges to be within 0 and 1, and therefore, they can be linearly mapped to the input ranges of the dopant-network data input electrodes of the next layer.
+
+The initialisation parameters are the same as those of the DNPU, but with the parameters of batch norm. Which are further explained in PyTorch's official documentation [BatchNorm2d](https://pytorch.org/docs/stable/generated/torch.nn.BatchNorm2d.html)
+```
+dnpu = DNPUBatchNorm(processor, data_input_indices=[[2,3,4]]) # A single dopant-network with three data input indices
+```
+
 ## 4 DNPUConv2d ##
+This class imitates the 2d convolution operation using several DNPUs as kernels. The initialisation is the same as the DNPU and the convolution class from Pytorch's official documentation [Conv2d](https://pytorch.org/docs/stable/generated/torch.nn.Conv2d.html)
+
+```
+input_list = [[2, 3, 4]] * self.nr_nodes
+conv = DNPUConv2d(
+            processor,
+            data_input_indices=input_list,
+            in_channels=3,
+            out_channels=6,
+            kernel_size=3,
+            stride=stride,
+            padding=0,
+        )
+```
