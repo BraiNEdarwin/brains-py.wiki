@@ -141,7 +141,7 @@ dnpu = DNPU(processor, data_input_indices=[[2,3],[2,3],[2,3]]) # Three dopant-ne
 dnpu = DNPU(processor, data_input_indices=[[2,3],[4,5],[1,2],[1,2]]) # Four dopant-network with different data input indices each
 dnpu = DNPU(processor, data_input_indices=[[2,3]]*100) # A hundred dopant-networks with the same input indices
 ```
-### 3.4.3 Example: Adding a linear transformation ###
+### 3.4.3 Adding a linear transformation ###
 Devices are trained with certain activation electrode voltage ranges.  Sometimes dopant-network devices work better when taking advantage of the whole range in which they were trained (as this range is typically chosen based on their optimal IV curves). For this reason it is useful to perform a linear transformation between the inputs and these ranges, but this can be a difficult task, given that each electrode can have its own range, and different electrodes can be selected as data input electrodes. In order to solve this problem, the range values are stored in the info dictionary, and loaded at Processor and DNPU classes. In this way, a linear transformation can be added for a given DNPU layer. In this case, the user of the library only needs to provide the ranges of the input to the DNPU, and it will automatically perform a linear transformation to the input voltage ranges of those electrodes. In order to activate the linear transformation, a simple function can be called after the instantiation of a DNPU. 
 
 ```
@@ -152,5 +152,13 @@ The use of the linear transformation can also be removed by calling:
 ```
 dnpu.remove_input_transform() 
 ```
+### 3.4.4 Forcing the control voltages to stay within their range ###
+It can also be useful during training to force the control voltages to be within the ranges in which it was trained, as solutions outside those ranges might not be reproducible in hardware, maybe because of inaccurately extrapolated results, or because of hardware setup limitations such as clipping. 
+
+There are two main techniques for this. One is to call the regularizer() function, which sums the quantity of all control voltages that are outside the ranges. This can be added to the loss function, in a similar way to how it is done for L1 or L2 regularization. Note that this method might not strictly choose values within the ranges. In order to force ranges, the constraint_control_voltages() function can be called after the optimizer step. 
+
+**Note that when creating more advanced modules using several DNPU instances, a custom regularizer or constraint_control_voltages function might be needed**
+
+
 ## 3.5 DNPUBatchNorm ##
 ## 3.6 DNPUConv2d ##
