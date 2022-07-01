@@ -184,3 +184,4 @@ conv = DNPUConv2d(
             padding=0,
         )
 ```
+# 2 Algorithms #
