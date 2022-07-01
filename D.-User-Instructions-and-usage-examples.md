@@ -4,7 +4,7 @@ This library is intended to be used as an extension of the pytorch library. The 
 
 These own custom models enable the use of any standard class defined in torch.nn, but it also enables to use Processor classes, that represent dopant-network devices. 
 
-## 1.3 Processors ##
+## 3.3 Processors ##
 
 The processor is the key unit for this package. It represents a dopant-network device, which can have a different number of activation electrodes. The main benefit of using a processor is that it can represent the behavior of a dopant network either as a simulation or directly in hardware, by measuring the device in real-time. If considered a black box, with only inputs and outputs, the Processor would behave exactly the same when using a simulation or a hardware circuit. This comes very handily for designing different types of dopant-network-based circuits, as several simulations of dopant-network devices can be used and connected together in simulations. This custom model representing several dopant-network simulations can be seamlessly validated on hardware, by simply calling the hw_eval function. No further changes in software are required but this call. The processor does not have any learnable parameters, when in software simulation mode, it simply maps the input-output relationship of the device, when in hardware mode, it behaves in the same way. As it can be observed in the image below, the processor can either contain an instance of a SurrogateModel (SoftwareProcessor) or a HardwareProcessor. Since there are several differences between these two classes, the Processor class does the required modifications in such a way that they can be seen from the outside of the black box as acting in the same way. The main difference comes from the need of creating waveforms, as further explained in the introduction of the Wiki. The waveforms use plateaus and slopes, to avoid damaging devices. However, this might slow the process when using surrogate models, so it can be avoided in these cases. 
 
@@ -21,7 +21,7 @@ You can also find additional information here:
 
 * [Configuration files](https://github.com/BraiNEdarwin/brains-py/blob/master/doc/CONFIGURATION_FILES.md)
 
-### 1.3.1 Example: Initialise a Processor as Hardware ###
+### 3.3.1 Example: Initialise a Processor as Hardware ###
 In order to initialise a processor as hardware, the following code can be used. First, configurations need to be defined:
 ```
 hw_processor_configs = {
@@ -64,7 +64,7 @@ Second, the processor can be directly initialised as:
 processor = Processor(hw_processor_configs)
 ```
 
-### 1.3.2 Example: Initialise a Processor as Software ###
+### 3.3.2 Example: Initialise a Processor as Software ###
 In order to initialise a processor as a software simulation, the following instructions can be followed. In this case the weights that represent the input-output relationship of the dopant network need to be loaded. For this, a surrogate model needs to be trained. For learning how to train a surrogate model, follow the instructions in Jupiter notebooks.
 
 ```
@@ -88,7 +88,7 @@ Finally, the processor can be loaded as follows:
 ```
 processor = Processor(sw_processor_configs, model_data['info'], model_data['model_state_dict'])
 ```
-### 1.3.3 Example: Swapping processors ###
+### 3.3.3 Example: Swapping processors ###
 After a processor is initialised, it can be easily swapped from hardware to software as follows:
 ```
 processor.swap(hw_processor_configs)
@@ -98,7 +98,47 @@ Similarly, it can be brought back to software as follows:
 processor.swap(sw_processor_configs, model_data['info'], model_data['model_state_dict'])
 ```
 
-## 1.4 DNPU ##
+## 3.4 DNPU ##
 
-The main aim of the Processor class, is to handle the differences between HardwareProcessor and SurrogateModel (SofwareProcessor) classes, such that it seamlessly can work with both of them. It is recommended t
-  
+The main aim of the Processor class is to handle the differences between HardwareProcessor and SurrogateModel (SofwareProcessor) classes, such that it seamlessly can work with both of them. The DNPU also adds some of the inputs to the activation electrodes as learnable parameters, as these would be the control voltages that need to be learned using the simulation process. Apart from this, the DNPU class also allows to declare an array of dopant-network devices in a time-multiplexing fashion (using the same processor). In this way, the behaviour of several dopant-network units in a row can be simulated. 
+
+### 3.4.1 Example: Initialise a DNPU ###
+
+A DNPU representing a single dopant-network, with data input indices at electrodes 2 and 3 (from 0 to 6), can be declared as follows:
+```
+# A processor is declared as explained in 3.3.2
+processor = Processor(sw_processor_configs, model_data['info'], model_data['model_state_dict'])
+
+dnpu = DNPU(processor, data_input_indices=[[2,3]])
+```
+The input of this device will be of (batch_size, data inputs * number of dopant-networks). Therefore, for the previous example it will be two dimensional only:
+```
+x = torch.rand(128,2) # With a batch size of 128
+result = dnpu(x)
+```
+The shape of the result will be (batch_size, readout_electrodes * number of dopant-networks). In this case (128,1).
+
+### 3.4.2 Example: Initialise a DNPU with multiple time-multiplexed dopant-networks ###
+A DNPU representing a single dopant-network, with data input indices at electrodes 2 and 3 (from 0 to 6), and another dnpu with data input electrode indices 4 and 5 can be declared as follows:
+```
+# A processor is declared as explained in 3.3.2
+processor = Processor(sw_processor_configs, model_data['info'], model_data['model_state_dict'])
+
+dnpu = DNPU(processor, data_input_indices=[[2,3],[4,5]])
+```
+The input of this device will be of (batch_size, data inputs * number of dopant-networks). Therefore, for the previous example it will be four dimensional:
+```
+x = torch.rand(128,4) # With a batch size of 128
+result = dnpu(x)
+```
+The shape of the result will be (batch_size, readout_electrodes * number of dopant-networks). In this case (128,2).
+
+The same principle can be used to define 3 or more dopant-networks inside the DNPU class
+
+
+dnpu = DNPU(processor, data_input_indices=[[2,3,4]]) # A single dopant-network with three data input indices
+dnpu = DNPU(processor, data_input_indices=[[2,3],[2,3],[2,3]]) # Three dopant-network with same data input indices
+dnpu = DNPU(processor, data_input_indices=[[2,3],[4,5],[1,2],[1,2]]) # Four dopant-network with different data input indices each
+dnpu = DNPU(processor, data_input_indices=[[2,3]]*100) # A hundred dopant-networks with the same input indices
+
+```
