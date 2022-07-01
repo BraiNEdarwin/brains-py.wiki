@@ -14,7 +14,7 @@ The library is divided into three main parts:
 * **Hardware processor**: It establishes a connection (for a single, or multiple hardware DNPUs) with one of the following National Instruments measurement devices:
     * CDAQ-to-NiDAQ
     * CDAQ-to-CDAQ
-It has been designed in such a way, that it enables to easily develop other hardware modules if required, and the HardwareProcessor would behave in the exact same way. The module expects that the input has already been plateaued, and creates the ramps, required for not damaging the device.  
+It has been designed in such a way, that it enables to easily develop other hardware modules if required, and the HardwareProcessor would behave in the exact same way. The module expects that the input has already been plateaued, and creates the ramps, required for not damaging the device. I also removes the ramping once it has processed the signal into the device. 
 * **Software processor** (SurrogateModel): It is a deep neural network (with frozen weights) that provides information about the control voltage ranges, the amplification of the device, and relevant noise simulations that it may have. The hardware output is expected to be in nano-Amperes. Therefore, in order to be able to read it, it is amplified. The surrogate model can add an amplification correction factor so that the original output in nano-Amperes is received. The software processor also allows adding noise effects to the output, so that more similar outputs to those of the device can be simulated. Note that the software processor does not create any ramps, as this is not needed, and speeds up the process of reading from the device. The input is already plateaued, but if no noise measurements are applied, a plateau of 1 would be faster. 
 
 You can also find additional information here:
@@ -97,7 +97,18 @@ Similarly, it can be brought back to software as follows:
 ```
 processor.swap(sw_processor_configs, model_data['info'], model_data['model_state_dict'])
 ```
+### 1.1.4 Handling differences between plateaus and targets ###
+As part of the measurements in hardware, it is needed to create plateaus and slopes of the waveform. The slopes are removed within the HardwareProcessor, however, the output will still be plateaued. However, this might cause a mismatch between the outputs and the target size. In order to avoid this discrepancy, the targets need to be formatted, so that the loss function does not complain about this mismatch.
 
+This can be handled by passing the targets through the format_targets function. And it should be done before passing the data to the loss function during training or testing. 
+```
+ ... 
+
+predictions = processor(inputs)
+plateaued_targets = processor.format_targets(targets)
+loss = loss_fn(predictions, plateaued_targets)
+ ... 
+```
 ## 1.2 DNPU ##
 
 The main aim of the Processor class is to handle the differences between HardwareProcessor and SurrogateModel (SofwareProcessor) classes, such that it seamlessly can work with both of them. The DNPU also adds some of the inputs to the activation electrodes as learnable parameters, as these would be the control voltages that need to be learned using the simulation process. Apart from this, the DNPU class also allows to declare an array of dopant-network devices in a time-multiplexing fashion (using the same processor). In this way, the behaviour of several dopant-network units in a row can be simulated. 
@@ -142,7 +153,7 @@ dnpu = DNPU(processor, data_input_indices=[[2,3],[4,5],[1,2],[1,2]]) # Four dopa
 dnpu = DNPU(processor, data_input_indices=[[2,3]]*100) # A hundred dopant-networks with the same input indices
 ```
 ### 2.3 Adding a linear transformation ###
-Devices are trained with certain activation electrode voltage ranges.  Sometimes dopant-network devices work better when taking advantage of the whole range in which they were trained (as this range is typically chosen based on their optimal IV curves). For this reason it is useful to perform a linear transformation between the inputs and these ranges, but this can be a difficult task, given that each electrode can have its own range, and different electrodes can be selected as data input electrodes. In order to solve this problem, the range values are stored in the info dictionary, and loaded at Processor and DNPU classes. In this way, a linear transformation can be added for a given DNPU layer. In this case, the user of the library only needs to provide the ranges of the input to the DNPU, and it will automatically perform a linear transformation to the input voltage ranges of those electrodes. In order to activate the linear transformation, a simple function can be called after the instantiation of a DNPU. 
+Devices are trained with certain activation electrode voltage ranges.  Sometimes dopant-network devices work better when taking advantage of the whole range in which they were trained (as this range is typically chosen based on their optimal IV curves). For this reason, it is useful to perform a linear transformation between the inputs and these ranges, but this can be a difficult task, given that each electrode can have its own range, and different electrodes can be selected as data input electrodes. In order to solve this problem, the range values are stored in the info dictionary, and loaded at Processor and DNPU classes. In this way, a linear transformation can be added to a given DNPU layer. In this case, the user of the library only needs to provide the ranges of the input to the DNPU, and it will automatically perform a linear transformation to the input voltage ranges of those electrodes. In order to activate the linear transformation, a simple function can be called after the instantiation of a DNPU. 
 
 ```
 dnpu = DNPU(processor, data_input_indices=[[2,3,4]]) # A single dopant-network with three data input indices
@@ -158,6 +169,9 @@ It can also be useful during training to force the control voltages to be within
 There are two main techniques for this. One is to call the regularizer() function, which sums the quantity of all control voltages that are outside the ranges. This can be added to the loss function, in a similar way to how it is done for L1 or L2 regularization. Note that this method might not strictly choose values within the ranges. In order to force ranges, the constraint_control_voltages() function can be called after the optimizer step. 
 
 **Note that when creating more advanced modules using several DNPU instances, a custom regularizer or constraint_control_voltages function might be needed**
+
+### 2.5 Handling differences between plateaus and targets ###
+The handling of the plateaus and targets is taken from the processor instance that is referenced within the DNPU. This can be used in the same way as for processor:
 
 
 ## 1.3 DNPUBatchNorm ##
@@ -185,3 +199,16 @@ conv = DNPUConv2d(
         )
 ```
 # 2 Algorithms #
+# 3 Utils #
+## 3.1 IO ##
+This file enables to load and save .yaml formatted files. This is useful for loading several configurations from files, instead of having to create dictionaries manually each time. 
+## 3.2 Manager ##
+This file enables to load of loss functions, optimizers, algorithms, and drivers from config files. This further enables us to use of the library from configurations.
+## 3.3 Pytorch ##
+Handles the usage of the correct device (CPU or GPU) as well as the data type of PyTorch tensors. 
+## 3.4 Transforms ##
+Independent functions that facilitate the linear transformations in multiple dimensions are used for performing the linear transformations before passing the input to the data input electrodes in dopant networks.
+## 3.4 Waveform ##
+It contains a class that helps handle the waveforms in multiple dimensions in an independent way (e.g., plateaus can be directly created from points, or slopes only can be created from plateaus). It divides the creation of the waveform into several stages so that it can be handled efficiently within processor. It might be useful to use it in a separate way, for other types of operations.
+
+
