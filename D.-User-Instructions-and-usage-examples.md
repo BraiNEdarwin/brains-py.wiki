@@ -135,7 +135,7 @@ The shape of the result will be (batch_size, readout_electrodes * number of dopa
 
 The same principle can be used to define 3 or more dopant-networks inside the DNPU class
 
-
+```
 dnpu = DNPU(processor, data_input_indices=[[2,3,4]]) # A single dopant-network with three data input indices
 dnpu = DNPU(processor, data_input_indices=[[2,3],[2,3],[2,3]]) # Three dopant-network with same data input indices
 dnpu = DNPU(processor, data_input_indices=[[2,3],[4,5],[1,2],[1,2]]) # Four dopant-network with different data input indices each
