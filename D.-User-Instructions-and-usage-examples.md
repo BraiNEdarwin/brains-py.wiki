@@ -1,10 +1,10 @@
-## 3. User instructions ##
+# 3. User instructions #
 
 This library is intended to be used as an extension of the pytorch library. The user is meant to create its own model architectures that are children of pytorch's torch.nn.Module. 
 
 These own custom models enable the use of any standard class defined in torch.nn, but it also enables to use Processor classes, that represent dopant-network devices. 
 
-### 1.3 Processors ###
+## 1.3 Processors ##
 
 The processor is the key unit for this package. It represents a dopant-network device, which can have a different number of activation electrodes. The main benefit of using a processor is that it can represent the behavior of a dopant network either as a simulation or directly in hardware, by measuring the device in real-time. If considered a black box, with only inputs and outputs, the Processor would behave exactly the same when using a simulation or a hardware circuit. This comes very handily for designing different types of dopant-network-based circuits, as several simulations of dopant-network devices can be used and connected together in simulations. This custom model representing several dopant-network simulations can be seamlessly validated on hardware, by simply calling the hw_eval function. No further changes in software are required but this call. The processor does not have any learnable parameters, when in software simulation mode, it simply maps the input-output relationship of the device, when in hardware mode, it behaves in the same way. As it can be observed in the image below, the processor can either contain an instance of a SurrogateModel (SoftwareProcessor) or a HardwareProcessor. Since there are several differences between these two classes, the Processor class does the required modifications in such a way that they can be seen from the outside of the black box as acting in the same way. The main difference comes from the need of creating waveforms, as further explained in the introduction of the Wiki. The waveforms use plateaus and slopes, to avoid damaging devices. However, this might slow the process when using surrogate models, so it can be avoided in these cases. 
 
@@ -98,7 +98,7 @@ Similarly, it can be brought back to software as follows:
 processor.swap(sw_processor_configs, model_data['info'], model_data['model_state_dict'])
 ```
 
-### 1.4 DNPU ###
+## 1.4 DNPU ##
 
 The main aim of the Processor class, is to handle the differences between HardwareProcessor and SurrogateModel (SofwareProcessor) classes, such that it seamlessly can work with both of them. It is recommended t
   
