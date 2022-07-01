@@ -206,6 +206,57 @@ conv = DNPUConv2d(
         )
 ```
 # 2 Algorithms #
+There are two main flavours of algorithms: Genetic Algorithm and Gradient Descent. Both algorithms can be executed seamlessly by importing and calling their corresponding 'train' function. For general purpose, the corresponding train function can be loaded from brainspy.utils.manager, as follows:
+```
+gd_trainer = manager.get_algorithm('gradient') 
+ga_trainer = manager.get_algorithm('genetic')
+```
+Both trainers will share similar attributes. They will require:
+* Dataloaders: A list of dataloaders, containing the training and validation dataloaders.
+* Criterion: The loss or fitness function to be used
+* Optimizer: The type of optimizer (E.g., adam for gradient descent or GeneticOptimizer for genetic algorithm, which is a BLXAB implementation in pytorch)
+* Configs: a set of configs that will be slightly different dependin on if it is for the genetic algorithm or for the gradient descent.
+
+## 2.1 Genetic Algorithm ##
+This flavour is supported to train devices directly on-chip or on simulations. However, **the current optimizer only supports having control voltages as learnable parameters**. This means that other parameters like linear layers or other classes from torch.nn are not currently supported by the algorithm. The recommendation is to use the genetic algorithm for on-chip training of single dopant-network devices, and the off-chip gradient descent to explore different circuit designs that include classes from torch.nn such as (torch.nn.Linear).
+
+
+## 2.1.1 Example: Usage of genetic algorithm ##
+
+You can create your dataloaders as regular PyTorch dataloaders are created. You can find more information at PyTorch's original data loading [tutorial](https://pytorch.org/tutorials/beginner/basics/data_tutorial.html). 
+```
+train_loader = torch.utils.data.DataLoader(my_dataset,
+                                       batch_size=256,
+                                       shuffle=True)
+val_loader = torch.utils.data.DataLoader(val_dataset,
+                                       batch_size=256,
+                                       shuffle=False)
+dataloaders = [train_loader, val_loader
+```
+The fitness function can be loaded by calling it directly, or using the manager: 
+```
+criterion = brainspy.manager.get_criterion('corrsig_fit')
+```
+
+Similarly, the optimizer can also be retrieved with the manager: 
+```
+configs = {"optimizer" : "genetic",
+               "partition": [4,22],
+               "epochs": 100}
+
+model = CustomDNPUModel() # if you provide an instance of a model, it will take the ranges from it. But it will need the get_control_ranges function implemented. Alternatively, the key "gene_range" containing the ranges for control voltages could be provided.
+
+optimizer = brainspy.manager.get_optimizer(model,configs)
+
+```
+
+## 2.2 Gradient Descent ##
+This flavour is supported to train devices off-chip. First a surrogate model of one or several dopant-networks need to be created. Second, custom complex models of several dopant-networks can be created and trained with vanilla gradient descent techniques provided by PyTorch. Finally, the software will support validating results directly on hardware.
+
+There also exists support for on-chip gradient descent training, but it has not been made public, as it is in the process of provisional patenting. If you are interested in having this flavour, you can contact Unai Alegre-Ibarra and Mark Boon. 
+   
+
+The genetic algorithm 
 # 3 Utils #
 ## 3.1 IO ##
 This file enables to load and save .yaml formatted files. This is useful for loading several configurations from files, instead of having to create dictionaries manually each time. 
