@@ -250,6 +250,17 @@ optimizer = brainspy.manager.get_optimizer(model,configs)
 
 ```
 
+Finally, the training function can be called with the manager, and used with the variables that were just declared.
+```
+configs = {'epochs': 100, # Number of iterations that the algorithm will use
+           'stop_threshold' = 0.9} # Threshold at which the fitness function will stop, in order to enable faster training
+
+ga_trainer = manager.get_algorithm('genetic')
+
+ga_trainer(model, dataloaders, criterion, optimizer, configs)
+```
+
+
 ## 2.2 Gradient Descent ##
 This flavour is supported to train devices off-chip. First a surrogate model of one or several dopant-networks need to be created. Second, custom complex models of several dopant-networks can be created and trained with vanilla gradient descent techniques provided by PyTorch. Finally, the software will support validating results directly on hardware.
 
