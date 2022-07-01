@@ -172,7 +172,14 @@ There are two main techniques for this. One is to call the regularizer() functio
 
 ### 2.5 Handling differences between plateaus and targets ###
 The handling of the plateaus and targets is taken from the processor instance that is referenced within the DNPU. This can be used in the same way as for processor:
+```
+ ... 
 
+predictions = dnpu(inputs)
+plateaued_targets = dnpu.format_targets(targets)
+loss = loss_fn(predictions, plateaued_targets)
+ ... 
+```
 
 ## 1.3 DNPUBatchNorm ##
 This class is just a child of brainspy.processors.dnpu.DNPU class that adds a batch normalisation layer after the
