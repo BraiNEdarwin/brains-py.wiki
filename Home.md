@@ -9,11 +9,12 @@ A python package based on PyTorch and NumPy to support the study of Dopant Netwo
 
 In this wiki, you can find detailed instructions for the following topics:
 
-*  [Introduction](https://github.com/BraiNEdarwin/brains-py/wiki/A.-Introduction): Provides a general description behind the background of this project project. These instructions are strongly recommended for new students joining the research group.
-*  [Package description](https://github.com/BraiNEdarwin/brains-py/wiki/B.-Package-description): Gives more information on how the package is structured and the particular usage of files.
-*  [Installation instructions](https://github.com/BraiNEdarwin/brains-py/wiki/C.-Installation-Instructions): How to correctly install this package
-*  [User instructions and usage examples](https://github.com/BraiNEdarwin/brains-py/wiki/E.-User-Instructions-and-usage-examples): Instructions for users and examples on how brains-py can be used for different purposes
-*  [Developer instructions](https://github.com/BraiNEdarwin/brains-py/wiki/D.-Developer-Instructions): Instructions for people wanting to develop brains-py
+*  [Introduction](https://github.com/BraiNEdarwin/brains-py/wiki/A.-Introduction): Provides a general description of the background knowledge needed to understand this project. These instructions are strongly recommended for new students joining the research group.
+*  [Installation instructions](https://github.com/BraiNEdarwin/brains-py/wiki/B.-Installation-Instructions): How to correctly install this package
+*  [Package description](https://github.com/BraiNEdarwin/brains-py/wiki/C.-Package-Description): Gives more information on how the package is structured and the particular usage of files. It includes some very low level examples of most important functions in the library.
+*  [Developer instructions](https://github.com/BraiNEdarwin/brains-py/wiki/D.-Developer-Instructions): Instructions for people wanting to further develop this library (brains-py) or brainspy-smg. 
+*  [Usage examples](https://github.com/BraiNEdarwin/brains-py/wiki/E-.-Usage-examples): Information that gives more advanced explanations of usage. It also introduces brainspy-tasks a repository to show several examples of how to train dopant-network-related devices in different flavours. It also points to Jupiter notebooks where more related information can be found. 
+*  [Troubleshooting](https://github.com/BraiNEdarwin/brains-py/wiki/F.-Troubleshooting): Simple solutions to issues that might arise from using different package versions or libraries. 
 
 ## 2. License and libraries ##
 
