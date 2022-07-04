@@ -1,0 +1,78 @@
+The software is provided with some usage examples in the form of jupyter notebooks. These can be found in brainspy-examples. Below, a general explanation on how to create a custom model is provided. 
+
+## Creating a custom model
+
+The main intention for this library is to be used as an extension of PyTorch, where you can create your custom dopant-network based circuit designs to simulate them and find adequate control voltages for a particular task. Then, the library will support to test if this behaviour matches with real hardware dopant-network devices. Custom models are expected to be an instance of torch.nn.Module. An example of a custom model with a single DNPU is presented below. Note that, this example is for a single DNPU module, and that if more were required, some of the functions that need to be implemented change. 
+
+```import torch
+
+from brainspy.processors.dnpu import DNPU
+from brainspy.processors.processor import Processor
+from brainspy.utils.pytorch import TorchUtils
+
+
+class DefaultCustomModel(torch.nn.Module):
+    def __init__(self, configs):
+        super(DefaultCustomModel, self).__init__()
+        self.gamma = 1
+        self.node_no = 1
+        model_data = torch.load(configs['model_dir'],
+                                map_location=TorchUtils.get_device())
+        processor = Processor(configs, model_data['info'],
+                              model_data['model_state_dict'])
+        self.dnpu = DNPU(processor=processor,
+                         data_input_indices=[configs['input_indices']] *
+                         self.node_no,
+                         forward_pass_type='vec')
+        self.dnpu.add_input_transform([-1, 1])
+
+    def forward(self, x):
+        x = self.dnpu(x)
+        return x
+
+    # If you want to swap from simulation to hardware, or vice-versa you need these functions
+    def hw_eval(self, configs, info=None):
+        self.eval()
+        self.dnpu.hw_eval(configs, info)
+
+    def sw_train(self, configs, info=None, model_state_dict=None):
+        self.train()
+        self.dnpu.sw_train(configs, info, model_state_dict)
+
+    ##########################################################################################
+
+    # If you want to be able to get information about the ranges from outside, you have to add the following functions.
+    def get_input_ranges(self):
+        return self.dnpu.get_input_ranges()
+
+    def get_control_ranges(self):
+        return self.dnpu.get_control_ranges()
+
+    def get_control_voltages(self):
+        return self.dnpu.get_control_voltages()
+
+    def set_control_voltages(self, control_voltages):
+        self.dnpu.set_control_voltages(control_voltages)
+
+    def get_clipping_value(self):
+        return self.dnpu.get_clipping_value()
+
+    # For being able to maintain control voltages within ranges, you should implement the following functions (only those which you are planning to use)
+    def regularizer(self):
+        return self.gamma * (self.dnpu.regularizer())
+
+    def constraint_control_voltages(self):
+        self.dnpu.constraint_control_voltages()
+
+    def format_targets(self, x: torch.Tensor) -> torch.Tensor:
+        return self.dnpu.format_targets(x)
+
+    ######################################################################################################################################################
+
+    # If you want to implement on-chip GA, you need these functions
+    def is_hardware(self):
+        return self.dnpu.processor.is_hardware
+
+    def close(self):
+        self.dnpu.close()
+```
