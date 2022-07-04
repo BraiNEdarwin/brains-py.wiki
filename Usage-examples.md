@@ -24,6 +24,8 @@ class DefaultCustomModel(torch.nn.Module):
                          data_input_indices=[configs['input_indices']] *
                          self.node_no,
                          forward_pass_type='vec')
+        # Remember to add an input transformation, if required   
+        # In this case, the example assumes that input data will be in a range from -1 to 1
         self.dnpu.add_input_transform([-1, 1])
 
     def forward(self, x):
