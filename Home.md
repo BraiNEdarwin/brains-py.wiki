@@ -24,7 +24,7 @@ The package relies on the following libraries:
 * General support libraries:
   * PyTorch, NumPy, tensorboard, and tqdm
 * Drivers and hardware setups:
-  * nidaqmx, Pyro4, pypiwin32
+  * nidaqmx, pypiwin32
 * Configurations:
   * pyyaml
 * Linting, and testing:
