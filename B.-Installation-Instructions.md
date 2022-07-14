@@ -91,7 +91,7 @@ We recommend you to use the open source development environment of [Visual Studi
 
 ## 6. (Optional) Installation for computers using National Instruments
 
-This expansion of the installation is meant to be for computers at the laboratories only. If you are a new student, and want to get access to the computers that are connected to National Instruments, please request the 
+This expansion of the installation is meant to be for computers at the laboratories only. If you are a new student and want to get access to the computers that are connected to National Instruments, please request the guide for newcomers to one of the organisers of this repository (Available on the Teams Group for BRAINS as [Newcomers guide to lab computers.docx](https://universiteittwente.sharepoint.com/:w:/r/sites/Brains-pyTestingDocumentation/Gedeelde%20documenten/General/Newcomers%20guide%20to%20lab%20computers%20MdJ_V2.docx?d=w1e4fc8b258184bf78418dd8d2ddb32f6&csf=1&web=1&e=WoUbEq). 
 
 As further explained in the [Introduction](https://github.com/BraiNEdarwin/brains-py/wiki/A.-Introduction), this repository has been created to support different combinations of National Instruments (NI) products. If you are installing this repository on a new hardware setup, from scratch, you will also need to download install the drivers for the instruments. Particularly the NI-DAQmx. Although it is not strictly necessary, you can also [download](https://www.ni.com/nl-nl/support/downloads/software-products/download.labview.html#369643) and install Labview for Windows, Mac OS or Linux. 
 
