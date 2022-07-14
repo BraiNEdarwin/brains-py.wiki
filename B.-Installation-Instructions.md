@@ -89,11 +89,13 @@ We recommend you to use the open source development environment of [Visual Studi
  * On Visual Studio Code, press Ctrl+Shif+P and write "Open Settings (JSON)". The configuration file should look like this:
 	 * Note: If you are using windows, you should add a line that points to your flake8 installation: ````"cornflakes.linter.executablePath": "C:/Users/Your_user/AppData/Local/Continuum/anaconda3/envs/Scripts/flake8.exe"````
 
-## 6. (Optional) Installation for National Instruments setups
+## 6. (Optional) Installation for computers using National Instruments
+
+This expansion of the installation is meant to be for computers at the laboratories only. If you are a new student, and want to get access to the computers that are connected to National Instruments, please request the 
 
 As further explained in the [Introduction](https://github.com/BraiNEdarwin/brains-py/wiki/A.-Introduction), this repository has been created to support different combinations of National Instruments (NI) products. If you are installing this repository on a new hardware setup, from scratch, you will also need to download install the drivers for the instruments. Particularly the NI-DAQmx. Although it is not strictly necessary, you can also [download](https://www.ni.com/nl-nl/support/downloads/software-products/download.labview.html#369643) and install Labview for Windows, Mac OS or Linux. 
 
-If you are using a Windows operating system, you can simply [download](https://www.ni.com/nl-nl/support/downloads/drivers/download.ni-daqmx.html) the drivers from their official website. 
+For this extended installation, **it is mandatory to have the latest version of NiDaQMX drivers installed** from the official website of National Instruments, as the python libraries are just a wrapper for their compiled libraries. If you are using a Windows operating system, you can simply [download](https://www.ni.com/nl-nl/support/downloads/drivers/download.ni-daqmx.html) the drivers from their official website. 
 
 If you are using a Linux operating system, you need to compile the packages yourself. You can find more information about which Linux distributions are supported [here](https://www.ni.com/nl-nl/support/documentation/compatibility/17/ni-daqmx-base-and-linux---os-x-compatibility.html). Follow these instructions, created by [MRPT.org](https://www.mrpt.org/NI_DAQmx_Base_in_openSUSE_64bit), to compile the packages (on OpenSUSE).
 
