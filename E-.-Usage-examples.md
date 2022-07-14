@@ -66,7 +66,7 @@ class DefaultCustomModel(torch.nn.Module):
     def constraint_control_voltages(self):
         self.dnpu.constraint_control_voltages()
 
-# For being able to produce same target size as outputs when using hardware validation
+    # For being able to produce same target size as outputs when using hardware validation
     def format_targets(self, x: torch.Tensor) -> torch.Tensor:
         return self.dnpu.format_targets(x)
 
