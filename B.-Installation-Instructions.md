@@ -95,11 +95,9 @@ This expansion of the installation is meant to be for computers at the laborator
 
 As further explained in the [Introduction](https://github.com/BraiNEdarwin/brains-py/wiki/A.-Introduction), this repository has been created to support different combinations of National Instruments (NI) products. If you are installing this repository on a new hardware setup, from scratch, you will also need to download install the drivers for the instruments. Particularly the NI-DAQmx. Although it is not strictly necessary, you can also [download](https://www.ni.com/nl-nl/support/downloads/software-products/download.labview.html#369643) and install Labview for Windows, Mac OS or Linux. 
 
-For this extended installation, **it is mandatory to have the latest version of NiDaQMX drivers installed** from the official website of National Instruments, as the python libraries are just a wrapper for their compiled libraries. If you are using a Windows operating system, you can simply [download](https://www.ni.com/nl-nl/support/downloads/drivers/download.ni-daqmx.html) the drivers from their official website. 
+For this extended installation, **it is mandatory to have the latest version of NiDaQMX drivers installed** from the official website of National Instruments, as the python libraries are just a wrapper for their compiled libraries. If you are using a Windows operating system, you can simply [download](https://www.ni.com/nl-nl/support/downloads/drivers/download.ni-daqmx.html) the drivers from their official website. If you are using a Linux operating system, you need to compile the packages yourself. You can find more information about which Linux distributions are supported [here](https://www.ni.com/nl-nl/support/documentation/compatibility/17/ni-daqmx-base-and-linux---os-x-compatibility.html). Follow these instructions, created by [MRPT.org](https://www.mrpt.org/NI_DAQmx_Base_in_openSUSE_64bit), to compile the packages (on OpenSUSE).
 
-If you are using a Linux operating system, you need to compile the packages yourself. You can find more information about which Linux distributions are supported [here](https://www.ni.com/nl-nl/support/documentation/compatibility/17/ni-daqmx-base-and-linux---os-x-compatibility.html). Follow these instructions, created by [MRPT.org](https://www.mrpt.org/NI_DAQmx_Base_in_openSUSE_64bit), to compile the packages (on OpenSUSE).
-
-**6.1 Prepare to build kernel sources **
+### 6.1 Prepare to build kernel sources ###
 
 You need a few packages to compile NI’s kernel driver module. Open a console, and execute:
 
@@ -118,7 +116,7 @@ make cloneconfig # Configure sources for kernel
 make modules_prepare # Prepare the headers for compilation
 ````
 
-**6.2 Install NI KAL **
+### 6.2 Install NI KAL ###
 
 NI KAL is National Instruments’ Kernel Abstraction Layer (KAL). It is required before installing NI DAQmx Base or any other NI stuff.
 
@@ -142,7 +140,7 @@ You should see something like:
 
 ``nikal 93934 0``
 
-**6.3 Install NI DAQmx Base**
+### 6.3 Install NI DAQmx Base ###
 
 Installing DAQmx Base in a 64bit OS is not officially supported by NI, so a few extra steps are required. Here is the recipe:
 
