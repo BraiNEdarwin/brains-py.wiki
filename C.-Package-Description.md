@@ -313,6 +313,9 @@ Handles the usage of the correct device (CPU or GPU) as well as the data type of
 ## 3.4 Transforms ##
 Independent functions that facilitate the linear transformations in multiple dimensions are used for performing the linear transformations before passing the input to the data input electrodes in dopant networks.
 ## 3.4 Waveform ##
-It contains a class that helps handle the waveforms in multiple dimensions in an independent way (e.g., plateaus can be directly created from points, or slopes only can be created from plateaus). It divides the creation of the waveform into several stages so that it can be handled efficiently within processor. It might be useful to use it in a separate way, for other types of operations.
+It contains a class that helps handle the waveforms in multiple dimensions in an independent way (e.g., plateaus can be directly created from points, or slopes only can be created from plateaus). It divides the creation of the waveform into several stages so that it can be handled efficiently within the processor. It might be useful to use it in a separate way, for other types of operations.
+## 3.5 Signal ##
+This file has several custom loss and fitness functions used in the BRAINS center for particular tasks. These functions include [Fisher](https://en.wikipedia.org/wiki/Linear_discriminant_analysis), for promoting separation between binary classes, and corrsig fit, which promotes both separation (between classes) and correlation between signals. 
 
-
+## 3.6 Performance ##
+For some tasks used within the BRAINS center, a correlated signal is found for classification purposes. In order to know the accuracy of an obtained signal for a binary classification task, a perceptron can be trained given the output signal for a given set of control voltages, and a set of input/output labels. Then, a perceptron can be trained over the normalised given data. The files within the folder performance help train a perceptron and measure accuracy over its threshold.
