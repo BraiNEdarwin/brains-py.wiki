@@ -231,7 +231,7 @@ train_loader = torch.utils.data.DataLoader(my_dataset,
 val_loader = torch.utils.data.DataLoader(val_dataset,
                                        batch_size=256,
                                        shuffle=False)
-dataloaders = [train_loader, val_loader
+dataloaders = [train_loader, val_loader]
 ```
 The fitness function can be loaded by calling it directly, or using the manager: 
 ```
@@ -258,8 +258,8 @@ ga_trainer = manager.get_algorithm('genetic')
 
 ga_trainer(model, dataloaders, criterion, optimizer, configs)
 ```
-
-
+## 2.1.2 Genetic Optimiser ##
+The library also provides a genetic optimiser, which follows a similar structure to that of other optimisers provided by default with Pytorch. The reason for doing it in this way, is to facilitate its integration with Pytorch. The 'step' method from the genetic optimizer receives the result after passing the outputs through the fitness function of all genomes (control voltage combinations). Then, it can sort them by performance and execute the crossover and mutation steps, providing a new pool of genomes for the next generation. The 'step' method has been created to be used in a similar way, to that of the Pytorch optimisers. Note as well that since this optimiser is not a gradient-based method, it should be executed by calling `model.eval()` and `with torch.no_grad():`.
 ## 2.2 Gradient Descent ##
 This flavour is supported to train devices off-chip. First a surrogate model of one or several dopant-networks need to be created. Second, custom complex models of several dopant-networks can be created and trained with vanilla gradient descent techniques provided by PyTorch. Finally, the software will support validating results directly on hardware.
 
