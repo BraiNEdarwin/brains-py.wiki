@@ -6,15 +6,15 @@ The library is divided into three main parts:
 * Utils: A set of classes to provide support in useful tasks that are typically required when using the library.
 # 1 Processors #
 ## 1.1 Processor ##
- The processor is the key unit for this package. It represents a dopant-network device, which can have a different number of activation electrodes. The main benefit of using a processor is that it can represent the behavior of a dopant network either as a simulation or directly in hardware, by measuring the device in real-time. If considered a black box, with only inputs and outputs, the Processor would behave exactly the same when using a simulation or a hardware circuit. This comes very handily for designing different types of dopant-network-based circuits, as several simulations of dopant-network devices can be used and connected together in simulations. This custom model representing several dopant-network simulations can be seamlessly validated on hardware, by simply calling the hw_eval function. No further changes in software are required but this call. The processor does not have any learnable parameters, when in software simulation mode, it simply maps the input-output relationship of the device, when in hardware mode, it behaves in the same way. As it can be observed in the image below, the processor can either contain an instance of a SurrogateModel (SoftwareProcessor) or a HardwareProcessor. Since there are several differences between these two classes, the Processor class does the required modifications in such a way that they can be seen from the outside of the black box as acting in the same way. The main difference comes from the need of creating waveforms, as further explained in the introduction of the Wiki. The waveforms use plateaus and slopes, to avoid damaging devices. However, this might slow the process when using surrogate models, so it can be avoided in these cases. 
+ The processor is the key unit for this package. It represents a dopant-network device, which can have a different number of activation electrodes. The main benefit of using a processor is that it can represent the behavior of a dopant network either as a simulation or directly in hardware, by measuring the device in real-time. If considered a black box, with only inputs and outputs, the Processor would behave exactly the same when using a simulation or a hardware circuit. This comes very handy for designing different types of dopant-network-based circuits, as several simulations of dopant-network devices can be used and connected together in simulations. This custom model representing several dopant-network simulations can be seamlessly validated on hardware, by simply calling the hw_eval function. No further changes in software are required but this call. The processor does not have any learnable parameters, when in software simulation mode, it simply maps the input-output relationship of the device, when in hardware mode, it behaves in the same way. As it can be observed in the image below, the processor can either contain an instance of a SurrogateModel (SoftwareProcessor) or a HardwareProcessor. Since there are several differences between these two classes, the Processor class does the required modifications in such a way that they can be seen from the outside of the black box as acting in the same way. The main difference comes from the need of creating waveforms, as further explained in the introduction of the Wiki. The waveforms use plateaus and slopes, to avoid damaging devices. However, this might slow the process when using surrogate models, so it can be avoided in these cases. 
 
-**The usage of Processor is recommended for experiments where only hardware measurements are expected, with no learning involved. Also, the declaration of a processor is required for instantiating more advanced units such as the DNPU, DNPUBatchNorm, or DNPUConv2d (explained below). It is NOT recommeded to use SurrogateModel or HardwareModel classes independently.**
+**The usage of Processor is recommended for experiments where only hardware measurements are expected, with no learning involved. Also, the declaration of a processor is required for instantiating more advanced units such as the DNPU, DNPUBatchNorm, or DNPUConv2d (explained below). It is NOT recommended to use SurrogateModel or HardwareModel classes independently.**
 
 * **Processor**: Each DNPU contains a processor. This class enables to seamlessly handle internal changes in processors from Hardware to Software or vice versa. To change the processor of a DNPU simply call the hw_eval function with a new processor instance or corresponding configurations dictionary. With regard to waveforms, it will create the plateaus of the waveform before passing them to either the SurrogateModel or the HardwareProcessor, as this is a common requirement for both of them. 
 * **Hardware processor**: It establishes a connection (for a single, or multiple hardware DNPUs) with one of the following National Instruments measurement devices:
     * CDAQ-to-NiDAQ
     * CDAQ-to-CDAQ
-It has been designed in such a way, that it enables to easily develop other hardware modules if required, and the HardwareProcessor would behave in the exact same way. The module expects that the input has already been plateaued, and creates the ramps, required for not damaging the device. I also removes the ramping once it has processed the signal into the device. 
+It has been designed in such a way, that it enables to easily develop other hardware modules if required, and the HardwareProcessor would behave in the exact same way. The module expects that the input has already been plateaued, and creates the ramps, required for not damaging the device. It also removes the ramping once it has processed the signal into the device. 
 * **Software processor** (SurrogateModel): It is a deep neural network (with frozen weights) that provides information about the control voltage ranges, the amplification of the device, and relevant noise simulations that it may have. The hardware output is expected to be in nano-Amperes. Therefore, in order to be able to read it, it is amplified. The surrogate model can add an amplification correction factor so that the original output in nano-Amperes is received. The software processor also allows adding noise effects to the output, so that more similar outputs to those of the device can be simulated. Note that the software processor does not create any ramps, as this is not needed, and speeds up the process of reading from the device. The input is already plateaued, but if no noise measurements are applied, a plateau of 1 would be faster. 
 
 You can also find additional information here:
@@ -26,8 +26,8 @@ In order to initialise a processor as hardware, the following code can be used. 
 ```
 hw_processor_configs = {
     "processor_type" : 'cdaq_to_cdaq', # There are four different processor types: 'simulation', 'cdaq_to_cdaq', 'cdaq_to_nidaq', 'simulation_debug'. 
-    'input_indices': [3,6], # It specifies what indices will be taken as data input. These correspond to the indices of the activation channels inside the instruments setup configuration. 
-    'waveform': { # The waveform determines the number of points that will be used to represent a single point. More information about waveforms can be found at Section 5.1 Waveforms: https://github.com/BraiNEdarwin/brains-py/wiki/A.-Introduction
+    'input_indices': [3,6], # It specifies what indices will be taken as data input. These correspond to the indices of the activation channels inside the instruments' setup configuration. 
+    'waveform': { # The waveform determines the number of points that will be used to represent a single point. More information about waveforms can be found in Section 5.1 Waveforms: https://github.com/BraiNEdarwin/brains-py/wiki/A.-Introduction
         'plateau_length' : 30, 
         'slope_length' : 30
     }
@@ -37,9 +37,9 @@ driver_configs = {
         'inverted_output': True, # Whether if the op-amp circuit to amplify the output of the DNPU applies an inversion or not.
         'amplification': [41], # Indicates the amplification correction factor that will be applied to obtain the real current measurement from the setup. More information about this can be found in Section 5.3 of the introduction of brains-py wiki: https://github.com/BraiNEdarwin/brains-py/wiki/A.-Introduction
         'instruments_setup':{ 
-            'multiple_devices': False, # Indicates whether if the setup is using a PCB with multiple devices or not.
+            'multiple_devices': False, # Indicates whether the setup is using a PCB with multiple devices or not.
             'trigger_source': 'cDAQ1/segment1', # Triggering signal to be sent for reading synchronisation. You can check for this signal for your setup on the NIMax app.
-            'average_io_point_difference': True, # If number of points read from the device is different from the number of points written to the device due to a difference in their
+            'average_io_point_difference': True, # If the number of points read from the device is different from the number of points written to the device due to a difference in their
                                                 # sampling frequencies, this variable indicates if there should be an averaging so that the input and output have the same length.
             'activation_instrument': 'cDAQ1Mod3', # Main module used for sending voltage signals to the DNPU 
             'activation_sampling_frequency': 1000, # Number of samples that will be written to the DNPU in one second.
@@ -65,7 +65,7 @@ processor = Processor(hw_processor_configs)
 ```
 
 ### 1.1.2 Example: Initialise a Processor as Software ###
-In order to initialise a processor as a software simulation, the following instructions can be followed. In this case the weights that represent the input-output relationship of the dopant network need to be loaded. For this, a surrogate model needs to be trained. For learning how to train a surrogate model, follow the instructions in Jupiter notebooks.
+In order to initialise a processor as a software simulation, the following instructions can be followed. In this case, the weights that represent the input-output relationship of the dopant network need to be loaded. For this, a surrogate model needs to be trained. For learning how to train a surrogate model, follow the instructions in Jupiter notebooks.
 
 ```
 model_data = torch.load('training_data.pt', map_location=TorchUtils.get_device()) # Mapping location allows for loading the data into current device type (cpu or cuda). If models are trained using GPU and need to be used in a cpu-only computer, this line is needed.
@@ -111,7 +111,7 @@ loss = loss_fn(predictions, plateaued_targets)
 ```
 ## 1.2 DNPU ##
 
-The main aim of the Processor class is to handle the differences between HardwareProcessor and SurrogateModel (SofwareProcessor) classes, such that it seamlessly can work with both of them. The DNPU also adds some of the inputs to the activation electrodes as learnable parameters, as these would be the control voltages that need to be learned using the simulation process. Apart from this, the DNPU class also allows to declare an array of dopant-network devices in a time-multiplexing fashion (using the same processor). In this way, the behaviour of several dopant-network units in a row can be simulated. 
+The main aim of the Processor class is to handle the differences between HardwareProcessor and SurrogateModel (SofwareProcessor) classes, such that it seamlessly can work with both of them. The DNPU also adds some of the inputs to the activation electrodes as learnable parameters, as these would be the control voltages that need to be learned using the simulation process. Apart from this, the DNPU class also allows declaring an array of dopant-network devices in a time-multiplexing fashion (using the same processor). In this way, the behaviour of several dopant-network units in a row can be simulated. 
 
 ### 2.1 Example: Initialise a DNPU ###
 
@@ -122,12 +122,12 @@ processor = Processor(sw_processor_configs, model_data['info'], model_data['mode
 
 dnpu = DNPU(processor, data_input_indices=[[2,3]])
 ```
-The input of this device will be of (batch_size, data inputs * number of dopant-networks). Therefore, for the previous example it will be two dimensional only:
+The input of this device will be of (batch_size, data inputs * the number of dopant-networks). Therefore, for the previous example it will be two-dimensional only:
 ```
 x = torch.rand(128,2) # With a batch size of 128
 result = dnpu(x)
 ```
-The shape of the result will be (batch_size, readout_electrodes * number of dopant-networks). In this case (128,1).
+The shape of the result will be (batch_size, readout_electrodes * the number of dopant-networks). In this case (128,1).
 
 ### 2.2 Example: Initialise a DNPU with multiple time-multiplexed dopant-networks ###
 A DNPU representing a single dopant-network, with data input indices at electrodes 2 and 3 (from 0 to 6), and another dnpu with data input electrode indices 4 and 5 can be declared as follows:
@@ -137,12 +137,12 @@ processor = Processor(sw_processor_configs, model_data['info'], model_data['mode
 
 dnpu = DNPU(processor, data_input_indices=[[2,3],[4,5]])
 ```
-The input of this device will be of (batch_size, data inputs * number of dopant-networks). Therefore, for the previous example it will be four dimensional:
+The input of this device will be of (batch_size, data inputs * the number of dopant-networks). Therefore, for the previous example it will be four-dimensional:
 ```
 x = torch.rand(128,4) # With a batch size of 128
 result = dnpu(x)
 ```
-The shape of the result will be (batch_size, readout_electrodes * number of dopant-networks). In this case (128,2).
+The shape of the result will be (batch_size, readout_electrodes * the number of dopant-networks). In this case (128,2).
 
 The same principle can be used to define 3 or more dopant-networks inside the DNPU class
 
@@ -185,7 +185,7 @@ loss = loss_fn(predictions, plateaued_targets)
 This class is just a child of brainspy.processors.dnpu.DNPU class that adds a batch normalisation layer after the
 output. This is useful to normalise the output current of a DNPU for resolving a particular task. Normalised values can be passed through a sigmoid function, allowing output value ranges to be within 0 and 1, and therefore, they can be linearly mapped to the input ranges of the dopant-network data input electrodes of the next layer.
 
-The initialisation parameters are the same as those of the DNPU, but with the parameters of batch norm. Which are further explained in PyTorch's official documentation [BatchNorm2d](https://pytorch.org/docs/stable/generated/torch.nn.BatchNorm2d.html)
+The initialisation parameters are the same as those of the DNPU, but with the parameters of the batch norm. Which are further explained in PyTorch's official documentation [BatchNorm2d](https://pytorch.org/docs/stable/generated/torch.nn.BatchNorm2d.html)
 ```
 dnpu = DNPUBatchNorm(processor, data_input_indices=[[2,3,4]]) # A single dopant-network with three data input indices
 ```
@@ -214,8 +214,8 @@ ga_trainer = manager.get_algorithm('genetic')
 Both trainers will share similar attributes. They will require:
 * Dataloaders: A list of dataloaders, containing the training and validation dataloaders.
 * Criterion: The loss or fitness function to be used
-* Optimizer: The type of optimizer (E.g., adam for gradient descent or GeneticOptimizer for genetic algorithm, which is a BLXAB implementation in pytorch)
-* Configs: a set of configs that will be slightly different dependin on if it is for the genetic algorithm or for the gradient descent.
+* Optimizer: The type of optimizer (E.g., adam for gradient descent or GeneticOptimizer for genetic algorithm, which is a BLXAB implementation in PyTorch)
+* Configs: a set of configs that will be slightly different depending on if it is for the genetic algorithm or for the gradient descent.
 
 ## 2.1 Genetic Algorithm ##
 This flavour is supported to train devices directly on-chip or on simulations. However, **the current optimizer only supports having control voltages as learnable parameters**. This means that other parameters like linear layers or other classes from torch.nn are not currently supported by the algorithm. The recommendation is to use the genetic algorithm for on-chip training of single dopant-network devices, and the off-chip gradient descent to explore different circuit designs that include classes from torch.nn such as (torch.nn.Linear).
@@ -259,9 +259,9 @@ ga_trainer = manager.get_algorithm('genetic')
 ga_trainer(model, dataloaders, criterion, optimizer, configs)
 ```
 ## 2.1.2 Genetic Optimiser ##
-The library also provides a genetic optimiser, which follows a similar structure to that of other optimisers provided by default with Pytorch. The reason for doing it in this way, is to facilitate its integration with Pytorch. The 'step' method from the genetic optimizer receives the result after passing the outputs through the fitness function of all genomes (control voltage combinations). Then, it can sort them by performance and execute the crossover and mutation steps, providing a new pool of genomes for the next generation. The 'step' method has been created to be used in a similar way, to that of the Pytorch optimisers. Note as well that since this optimiser is not a gradient-based method, it should be executed by calling `model.eval()` and `with torch.no_grad():`.
+The library also provides a genetic optimiser, which follows a similar structure to that of other optimisers provided by default with Pytorch. The reason for doing it in this way is to facilitate its integration with Pytorch. The 'step' method from the genetic optimizer receives the result after passing the outputs through the fitness function of all genomes (control voltage combinations). Then, it can sort them by performance and execute the crossover and mutation steps, providing a new pool of genomes for the next generation. The 'step' method has been created to be used in a similar way, to that of the Pytorch optimisers. Note as well that since this optimiser is not a gradient-based method, it should be executed by calling `model.eval()` and `with torch.no_grad():`.
 ## 2.2 Gradient Descent ##
-This flavour is supported to train devices off-chip. First a surrogate model of one or several dopant-networks need to be created. Second, custom complex models of several dopant-networks can be created and trained with vanilla gradient descent techniques provided by PyTorch. Finally, the software will support validating results directly on hardware.
+This flavour is supported to train devices off-chip. First, a surrogate model of one or several dopant-networks need to be created. Second, custom complex models of several dopant-networks can be created and trained with vanilla gradient descent techniques provided by PyTorch. Finally, the software will support validating results directly on hardware.
 
 There also exists support for on-chip gradient descent training, but it has not been made public, as it is in the process of provisional patenting. If you are interested in having this flavour, you can contact Unai Alegre-Ibarra and Mark Boon. 
    
@@ -276,7 +276,7 @@ val_loader = torch.utils.data.DataLoader(val_dataset,
                                        shuffle=False)
 dataloaders = [train_loader, val_loader
 ```
-The loss function can be loaded from any of PyTorch's _Loss class.
+The loss function can be loaded from any of PyTorch's _Loss child classes.
 ```
 criterion = torch.nn.MSELoss()
 ```
@@ -284,7 +284,7 @@ As well as from the manager, for custom loss functions such as the fisher one.
 ```
 criterion = brainspy.manager.get_criterion('fisher')
 ```
-For the optimizer any pytorch Optimizer can be used, for example:
+For the optimizer any PyTorch Optimizer can be used, for example:
 ```
 model = CustomDNPUModel()
 optimizer = torch.optim.Adam(model.parameters())
@@ -307,7 +307,7 @@ gd_trainer(model, dataloaders, criterion, optimizer, configs)
 ## 3.1 IO ##
 This file enables to load and save .yaml formatted files. This is useful for loading several configurations from files, instead of having to create dictionaries manually each time. 
 ## 3.2 Manager ##
-This file enables to load of loss functions, optimizers, algorithms, and drivers from config files. This further enables us to use of the library from configurations.
+This file enables to load of loss functions, optimizers, algorithms, and drivers from config files. This further enables us to use the library from configurations.
 ## 3.3 Pytorch ##
 Handles the usage of the correct device (CPU or GPU) as well as the data type of PyTorch tensors. 
 ## 3.4 Transforms ##
