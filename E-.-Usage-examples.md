@@ -303,4 +303,7 @@ accuracy: # Configurations for the perceptron
   worker_no: 0
   pin_memory: False
 ```
+## Example: How to validate on hardware the ring classification
 
+## Other usage examples
+This section covers a very simple description of usage cases. For other usage cases related to the surrogate model generation, have a look at the [usage examples of the brainspy-smg Wiki](https://github.com/BraiNEdarwin/brainspy-smg/wiki/E-.-Usage-examples). For more advanced examples, have a look at the Jupyter notebooks on [brainspy-tasks](https://github.com/BraiNEdarwin/brainspy-tasks).
