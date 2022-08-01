@@ -78,7 +78,7 @@ processor = Processor(hw_processor_configs)
 ```
 
 ### 1.1.3 Example: Initialise a Processor as Software ###
-In order to initialise a processor as a software simulation, the following instructions can be followed. In this case, the weights that represent the input-output relationship of the dopant network need to be loaded. For this, a surrogate model needs to be trained. For learning how to train a surrogate model, follow the instructions in Jupiter notebooks.
+In order to initialise a processor as a software simulation, it is required to have the surrogate model information first, as the weights that represent the input-output relationship of the dopant network need to be loaded. . This information is produced when training a surrogate model and typically stored as 'training_data.pt'. For learning how to train a surrogate model, follow the instructions in Jupiter notebooks in [brainspy-tasks](https://github.com/BraiNEdarwin/brainspy-tasks). For initialising a processor as software, already having the data from training a surrogate model, the following instructions can be followed. 
 
 ```
 model_data = torch.load('training_data.pt', map_location=TorchUtils.get_device()) # Mapping location allows for loading the data into current device type (cpu or cuda). If models are trained using GPU and need to be used in a cpu-only computer, this line is needed.
