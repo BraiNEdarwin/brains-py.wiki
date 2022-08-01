@@ -223,7 +223,6 @@ class Logger:
 
 ## Example: Running the ring classifier with the multiple models (with the example at brainspy-tasks)
 ```
-    import datetime as d
     from bspytasks.ring.tasks.searcher import search_solution
 
     from brainspy.utils import manager
@@ -241,13 +240,11 @@ class Logger:
     criterion = manager.get_criterion(configs["algorithm"]['criterion'])
     algorithm = manager.get_algorithm(configs["algorithm"]['type'])
 
-    logger = Logger(f"." +
-                    str(d.datetime.now().timestamp()))
-
     search_solution(configs,
                     model.MultipleDNPUCustomModel,
                     criterion,
                     algorithm,
+                    custom_logger=Logger)
 ```
 
 Where the configs.yaml are:
