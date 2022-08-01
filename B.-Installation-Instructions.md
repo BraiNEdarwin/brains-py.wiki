@@ -2,13 +2,13 @@
 
 **0.1** [Download](https://www.anaconda.com/download) and install Anaconda (with python3 version) for your Operating System, and install it following the official instructions ([Linux](https://docs.continuum.io/anaconda/install/linux/), [Windows](https://docs.continuum.io/anaconda/install/windows/), or [Mac](https://docs.continuum.io/anaconda/install/mac-os/))
 
-**0.2** Download and install [git](https://git-scm.com/), depending on your skills to use the command line of git, you can also use a graphical user interface [extension](https://git-scm.com/downloads/guis) to help you managing the commands.
+**0.2** Download and install [git](https://git-scm.com/), depending on your skills to use the command line of git, you can also use a graphical user interface [extension](https://git-scm.com/downloads/guis) to help you manage the commands.
 
-**0.3** If your system has a [GPU that supports CUDA](https://developer.nvidia.com/cuda-gpus), install CUDA on your system first. Make sure that your cuda version is the highest supported by the latest **pytorch** libraries before installing cuda [here](https://pytorch.org/get-started/locally/). You can download the version you need from the official NVIDIA website: [https://developer.nvidia.com/cuda-downloads](https://developer.nvidia.com/cuda-downloads).
+**0.3** If your system has a [GPU that supports CUDA](https://developer.nvidia.com/cuda-gpus), install CUDA on your system first. Make sure that your Cuda version is the highest supported by the latest **PyTorch** libraries before installing Cuda [here](https://pytorch.org/get-started/locally/). You can download the version you need from the official NVIDIA website: [https://developer.nvidia.com/cuda-downloads](https://developer.nvidia.com/cuda-downloads).
 
 ## 1. Clone repository:
 
-**Before you start with the installation, decide if you are going to implement your own features that could benefit brains-py or any of its packages. If you are unsure about this, please contact either your University of Twente supervisor, or one of the maintainers of this repository. If you are going to develop some code around brains-py please read the developer instructions before doing your installation. Feel free to create your own github account and fork this repository. Once it is forked, you can clone it from your own fork, instead of this one. **
+**Before you start with the installation, decide if you are going to implement your own features that could benefit brains-py or any of its packages. If you are unsure about this, please contact either your University of Twente supervisor or one of the maintainers of this repository. If you are going to develop some code around brains-py please read the developer instructions before doing your installation. Feel free to create your own Github account and fork this repository. Once it is forked, you can clone it from your own fork, instead of this one. **
 
 [Clone](https://word2md.com/C:%5CData%5CSoftware%5CClone) the repositories you need. Depending on your needs, you can clone, and follow the installation, of one or more of the following packages (brains-py, brainspy-tasks, and brainspy-smg). More information about the packages can be found in the user instructions. 
 
