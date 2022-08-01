@@ -186,7 +186,7 @@ It can also be useful during training to force the control voltages to be within
 
 There are two main techniques for this. One is to call the regularizer() function, which sums the quantity of all control voltages that are outside the ranges. This can be added to the loss function, in a similar way to how it is done for L1 or L2 regularization. Note that this method might not strictly choose values within the ranges. In order to force ranges, the constraint_control_voltages() function can be called after the optimizer step. 
 
-**Note that when creating more advanced modules using several DNPU instances, a custom regularizer or constraint_control_voltages function might be needed**
+**Note that when creating more advanced modules using several DNPU instances, a custom regularizer or constraint_control_voltages function might be needed. Check the usage examples in the wiki for more information. **
 
 ### 2.5 Handling differences between plateaus and targets ###
 The handling of the plateaus and targets is taken from the processor instance that is referenced within the DNPU. This can be used in the same way as for processor:
