@@ -28,9 +28,11 @@ You can also find additional information here:
 * [Configuration files](https://github.com/BraiNEdarwin/brains-py/blob/master/doc/CONFIGURATION_FILES.md)
 
 ### 1.1.1 Example: When to use a processor ###
-Several Processors can be used simultaneously in a custom torch.nn.Module model and the package still allows for seamlessly validating them on hardware, by simply calling the hw_eval function. No further changes in software are required but this call. The processor does not have any learnable parameters, when in software simulation mode, it simply maps the input-output relationship of the device, when in hardware mode, it behaves in the same way. 
+A single or several Processors can be used simultaneously in a custom torch.nn.Module model and the package still allows for seamlessly validating them on hardware, by simply calling the custom implementation of the hw_eval function on the custom class. No further changes in software are required but this call. The processor does not have any learnable parameters, when in software simulation mode, it simply maps the input-output relationship of the device, when in hardware mode, it behaves in the same way. 
  
-**The usage of an independent instance of Processor is recommended for experiments where only hardware measurements are expected, with no learning involved. Also, the declaration or reference to an instance of a processor is required for instantiating more advanced units such as the DNPU, DNPUBatchNorm, or DNPUConv2d (explained below). It is NOT recommended to use SurrogateModel or HardwareModel classes independently.**
+**The usage of an independent instance of Processor is recommended for experiments where only hardware measurements are expected, with no learning involved (for example, measuring an IV curve). Also, the declaration or reference to an instance of a processor is required for instantiating more advanced units such as the DNPU, DNPUBatchNorm, or DNPUConv2d (explained below). It is NOT recommended to use SurrogateModel or HardwareModel classes independently.**
+
+More information about the usage of processor in a custom class can be found in the [usage examples of the Wiki](https://github.com/BraiNEdarwin/brains-py/wiki/E-.-Usage-examples).
 
 ### 1.1.2 Example: Initialise a Processor as Hardware ###
 In order to initialise a processor as hardware, the following code can be used. First, configurations need to be defined:
