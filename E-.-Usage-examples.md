@@ -167,6 +167,9 @@ class MultipleDNPUCustomModel(torch.nn.Module):
         self.dnpu.close()
 ```
 ## Creating a custom logger
+By default the custom algorithms that are included in brains-py allow to add a custom logger in order to enable gathering and studying further what is going on during the training process. Below, a simple implementation with a Tensorboard logger is introduced, which would enable to log the cost function. Your custom logger would require you to add each of the functions provided in the example. For more information about tensorboard in pytorch visit the official [tutorial](https://pytorch.org/tutorials/recipes/recipes/tensorboard_with_pytorch.html).
+
+
 ```from torch.utils.tensorboard import SummaryWriter
 
 
@@ -182,26 +185,8 @@ class Logger:
 
     def log_train_predictions(self, predictions):
         pass
-        # self.log.add_histogram(
-        #     'Predictions', predictions)
-        # if i % 1000 == 0:
-        #     grid = torchvision.utils.make_grid(inputs)
-        #     self.log.add_image('input_images', grid)
 
     def log_ios_train(self, inputs, targets, predictions, epoch):
-        # import matplotlib.pyplot as plt
-        # fig = plt.figure()
-        # #plt.title(gate_name + ' Veredict:' + str(veredict))
-        # plt.plot(predictions.clone().detach().cpu())
-        # plt.plot(targets.copy().detach().cpu())
-        # plt.ylabel('Current (nA)')
-        # plt.xlabel('Time')
-        # self.log.add_figure(f'test/' + str(epoch), fig)
-        # if save_dir is not None:
-        #     plt.savefig(save_dir)
-        # if show_plots:
-        #     plt.show()
-        # plt.close()
         pass
 
     def log_val_predictions(self, inputs, targets):
@@ -222,8 +207,6 @@ class Logger:
             )
 
     def log_outputs(self, outputs):
-        # self.log.add_histogram(
-        #     'Output steering angle histogram', outputs)
         pass
 
     def close(self):
