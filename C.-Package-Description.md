@@ -9,11 +9,8 @@ The library is divided into three main parts:
 
 The processor is the key unit for this package. It represents a dopant-network device, which can have a different number of activation electrodes. The main benefit of using a processor is that it can represent the behavior of a dopant network either as a simulation or directly in hardware, by measuring the device in real-time. If considered a black box, with only inputs and outputs, the Processor would behave exactly the same when using a simulation or a hardware circuit. This comes very handy for designing different types of dopant-network-based circuits, as several simulations of dopant-network devices can be used and connected together in simulations, as it enables the reuse of the same code for both simulations and hardware.
 
-Several Processors can be used simultaneously in a custom torch.nn.Module model and the package still allows to seamlessly validate them on hardware, by simply calling the hw_eval function. No further changes in software are required but this call. The processor does not have any learnable parameters, when in software simulation mode, it simply maps the input-output relationship of the device, when in hardware mode, it behaves in the same way. Using the terminology from the [introduction of the Wiki](https://github.com/BraiNEdarwin/brains-py/wiki), the Processor only passes input data to activation electrodes. Only the DNPU class makes a differentiation between data-input and control electrodes from the activation electrodes.
-
 As it can be observed in the image below, the processor can either contain an instance of a SurrogateModel (SoftwareProcessor) or a HardwareProcessor. Since there are several differences between these two classes, the Processor class does the required modifications in such a way that they can be seen from the outside of the black box as acting in the same way. The main difference comes from the need of creating waveforms, as further explained in the [introduction of the Wiki](https://github.com/BraiNEdarwin/brains-py/wiki). The waveforms use plateaus and slopes, to avoid damaging devices. However, this might slow the process when using surrogate models, so it can be avoided in these cases. 
 
-**The usage of Processor is recommended for experiments where only hardware measurements are expected, with no learning involved. Also, the declaration of a processor is required for instantiating more advanced units such as the DNPU, DNPUBatchNorm, or DNPUConv2d (explained below). It is NOT recommended to use SurrogateModel or HardwareModel classes independently.**
 
 * **Processor**: Each DNPU contains a processor. This class enables to seamlessly handle internal changes in processors from Hardware to Software or vice versa. To change the processor of a DNPU simply call the hw_eval function with a new processor instance or corresponding configurations dictionary. With regard to waveforms, it will create the plateaus of the waveform before passing them to either the SurrogateModel or the HardwareProcessor, as this is a common requirement for both of them. 
 * **Hardware processor**: It establishes a connection (for a single, or multiple hardware DNPUs) with one of the following National Instruments measurement devices:
@@ -27,6 +24,10 @@ You can also find additional information here:
 * [Configuration files](https://github.com/BraiNEdarwin/brains-py/blob/master/doc/CONFIGURATION_FILES.md)
 
 ### 1.1.1 Example: Initialise a Processor as Hardware ###
+Several Processors can be used simultaneously in a custom torch.nn.Module model and the package still allows to seamlessly validate them on hardware, by simply calling the hw_eval function. No further changes in software are required but this call. The processor does not have any learnable parameters, when in software simulation mode, it simply maps the input-output relationship of the device, when in hardware mode, it behaves in the same way. Using the terminology from the [introduction of the Wiki](https://github.com/BraiNEdarwin/brains-py/wiki), the Processor only passes input data to activation electrodes. Only the DNPU class makes a differentiation between data-input and control electrodes from the activation electrodes. 
+**The usage of Processor is recommended for experiments where only hardware measurements are expected, with no learning involved. Also, the declaration of a processor is required for instantiating more advanced units such as the DNPU, DNPUBatchNorm, or DNPUConv2d (explained below). It is NOT recommended to use SurrogateModel or HardwareModel classes independently.**
+
+### 1.1.2 Example: Initialise a Processor as Hardware ###
 In order to initialise a processor as hardware, the following code can be used. First, configurations need to be defined:
 ```
 hw_processor_configs = {
@@ -69,7 +70,7 @@ Second, the processor can be directly initialised as:
 processor = Processor(hw_processor_configs)
 ```
 
-### 1.1.2 Example: Initialise a Processor as Software ###
+### 1.1.3 Example: Initialise a Processor as Software ###
 In order to initialise a processor as a software simulation, the following instructions can be followed. In this case, the weights that represent the input-output relationship of the dopant network need to be loaded. For this, a surrogate model needs to be trained. For learning how to train a surrogate model, follow the instructions in Jupiter notebooks.
 
 ```
@@ -93,7 +94,7 @@ Finally, the processor can be loaded as follows:
 ```
 processor = Processor(sw_processor_configs, model_data['info'], model_data['model_state_dict'])
 ```
-### 1.1.3 Example: Swapping processors ###
+### 1.1.4 Example: Swapping processors ###
 After a processor is initialised, it can be easily swapped from hardware to software as follows:
 ```
 processor.swap(hw_processor_configs)
