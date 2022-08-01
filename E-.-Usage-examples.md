@@ -221,7 +221,7 @@ class Logger:
         self.log.close()
 ```
 
-## Running the ring classifier with the multiple models (from brainspy-tasks)
+## Example: Running the ring classifier with the multiple models (with the example at brainspy-tasks)
 ```
     import model
     from bspytasks.ring.tasks.searcher import search_solution
