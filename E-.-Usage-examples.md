@@ -241,7 +241,7 @@ class Logger:
     criterion = manager.get_criterion(configs["algorithm"]['criterion'])
     algorithm = manager.get_algorithm(configs["algorithm"]['type'])
 
-    logger = Logger(f"tmp/output/logs/experiment" +
+    logger = Logger(f"." +
                     str(d.datetime.now().timestamp()))
 
     search_solution(configs,
