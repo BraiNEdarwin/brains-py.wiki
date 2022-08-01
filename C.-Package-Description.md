@@ -116,7 +116,7 @@ As part of the measurements in hardware, it is needed to create plateaus and slo
 
 * Declare the average_plateaus flags as True when declaring a Processor instance. This will average the plateaus, and make the output batch size the same as the output batch size.
 
-* Passing the targets through the format_targets function. And it should be done before passing the data to the loss function during training or testing. 
+* Passing the targets through the format_targets function. And it should be done before passing the data to the loss function during training or testing, as follows:
 ```
  ... 
 predictions = processor(inputs)
