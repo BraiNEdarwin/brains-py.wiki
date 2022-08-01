@@ -223,23 +223,31 @@ class Logger:
 
 ## Example: Running the ring classifier with the multiple models (with the example at brainspy-tasks)
 ```
-    import model
+    import datetime as d
     from bspytasks.ring.tasks.searcher import search_solution
 
     from brainspy.utils import manager
     from brainspy.utils.io import load_configs
+    from ring_logger import Logger
 
     import matplotlib
     matplotlib.use('Agg')
 
     # Load configurations
-    configs = load_configs('configs.yaml')
+    configs = load_configs(
+        '/home/unai/Documents/3-Programming/bspy/examples-multiple-devices/configs.yaml'
+    )
 
     criterion = manager.get_criterion(configs["algorithm"]['criterion'])
     algorithm = manager.get_algorithm(configs["algorithm"]['type'])
 
-    search_solution(configs, model.MultipleDNPUCustomModel, criterion,
-                    algorithm)
+    logger = Logger(f"tmp/output/logs/experiment" +
+                    str(d.datetime.now().timestamp()))
+
+    search_solution(configs,
+                    model.MultipleDNPUCustomModel,
+                    criterion,
+                    algorithm,
 ```
 
 Where the configs.yaml are:
