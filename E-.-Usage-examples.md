@@ -81,15 +81,14 @@ class SingleDNPUCustomModel(torch.nn.Module):
 ```
 ## Creating a custom model with multiple DNPU layers
 
-```import torch
+```
+import torch
 
 from brainspy.processors.dnpu import DNPU
 from brainspy.processors.modules.bn import DNPUBatchNorm
 from brainspy.processors.processor import Processor
 from brainspy.utils.pytorch import TorchUtils
 
-
-class MultipleDNPUCustomModel(torch.nn.Module):
     def __init__(self, configs):
         super(MultipleDNPUCustomModel, self).__init__()
         self.gamma = 1
@@ -100,16 +99,15 @@ class MultipleDNPUCustomModel(torch.nn.Module):
         processor = Processor(configs, model_data['info'],
                               model_data['model_state_dict'])
         self.dnpu1 = DNPUBatchNorm(processor=processor,
-                         data_input_indices=[[2,3]] *
-                         self.node_no_l1,
-                         forward_pass_type='vec')
+                                   data_input_indices=[[2, 3]] *
+                                   self.node_no_l1,
+                                   forward_pass_type='vec')
         self.dnpu2 = DNPU(processor=processor,
-                         data_input_indices=[[2,3]] *
-                         self.node_no_l2,
-                         forward_pass_type='vec')
-        # Remember to add an input transformation, if required   
+                          data_input_indices=[[2, 3]] * self.node_no_l2,
+                          forward_pass_type='vec')
+        # Remember to add an input transformation, if required
         # In this case, the example assumes that input data will be in a range from 0 to 1
-        self.dnpu1.add_input_transform([0, 1])
+        self.dnpu1.add_input_transform([-1, 1])
         self.dnpu2.add_input_transform([0, 1])
 
     def forward(self, x):
@@ -128,43 +126,53 @@ class MultipleDNPUCustomModel(torch.nn.Module):
         self.train()
         self.dnpu1.sw_train(configs, info, model_state_dict)
         self.dnpu2.sw_train(configs, info, model_state_dict)
+
     ##########################################################################################
 
     # If you want to be able to get information about the ranges from outside, you have to add the following functions.
     def get_input_ranges(self):
-        return torch.cat((self.dnpu1.get_input_ranges(),self.dnpu2.get_input_ranges()))
+        return torch.cat(
+            (self.dnpu1.get_input_ranges(), self.dnpu2.get_input_ranges()))
 
     def get_control_ranges(self):
-        return torch.cat((self.dnpu1.get_control_ranges(), self.dnpu2.get_control_ranges()))
+        return torch.cat(
+            (self.dnpu1.get_control_ranges(), self.dnpu2.get_control_ranges()))
 
     def get_control_voltages(self):
-        return self.dnpu.get_control_voltages()
+        return torch.cat((self.dnpu1.get_control_voltages(),
+                          self.dnpu2.get_control_voltages()))
 
     def set_control_voltages(self, control_voltages):
-        self.dnpu.set_control_voltages(control_voltages)
+        self.dnpu1.set_control_voltages(control_voltages[:2])
+        self.dnpu2.set_control_voltages(control_voltages[-1].unsqueeze(0))
 
     def get_clipping_value(self):
         return self.dnpu.get_clipping_value()
 
     # For being able to maintain control voltages within ranges, you should implement the following functions (only those which you are planning to use)
     def regularizer(self):
-        return self.gamma * (self.dnpu.regularizer())
+        return self.gamma * (self.dnpu1.regularizer() +
+                             self.dnpu2.regularizer())
 
     def constraint_weights(self):
-        self.dnpu.constraint_control_voltages()
+        self.dnpu1.constraint_control_voltages()
+        self.dnpu2.constraint_control_voltages()
 
     # For being able to produce same target size as outputs when using hardware validation
     def format_targets(self, x: torch.Tensor) -> torch.Tensor:
-        return self.dnpu.format_targets(x)
+        return self.dnpu2.format_targets(self.dnpu1.format_targets(x))
 
     ######################################################################################################################################################
 
     # If you want to implement on-chip GA, you need these functions
     def is_hardware(self):
-        return self.dnpu.processor.is_hardware
+        return self.dnpu1.processor.is_hardware(
+        ) or self.dnpu2.processor.is_hardware()
 
     def close(self):
-        self.dnpu.close()
+        self.dnpu1.close()
+        self.dnpu2.close()
+
 ```
 ## Creating a custom logger
 By default the custom algorithms that are included in brains-py allow to add a custom logger in order to enable gathering and studying further what is going on during the training process. Below, a simple implementation with a Tensorboard logger is introduced, which would enable to log the cost function. Your custom logger would require you to add each of the functions provided in the example. For more information about tensorboard in pytorch visit the official [tutorial](https://pytorch.org/tutorials/recipes/recipes/tensorboard_with_pytorch.html).
