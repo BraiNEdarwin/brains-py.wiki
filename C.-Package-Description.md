@@ -111,12 +111,14 @@ Similarly, it can be brought back to software as follows:
 processor.swap(sw_processor_configs, model_data['info'], model_data['model_state_dict'])
 ```
 ### 1.1.4 Handling differences between plateaus and targets ###
-As part of the measurements in hardware, it is needed to create plateaus and slopes of the waveform. The slopes are removed within the HardwareProcessor, however, the output will still be plateaued. However, this might cause a mismatch between the outputs and the target size. In order to avoid this discrepancy, the targets need to be formatted, so that the loss function does not complain about this mismatch.
 
-This can be handled by passing the targets through the format_targets function. And it should be done before passing the data to the loss function during training or testing. 
+As part of the measurements in hardware, it is needed to create plateaus and slopes of the waveform. The slopes are removed within the HardwareProcessor, however, the output will still be plateaued. However, this might cause a mismatch between the outputs and the target size. In order to avoid this discrepancy, the targets need to be formatted, so that the loss function does not complain about this mismatch. This can be done in two main ways:
+
+* Declare the average_plateaus flags as True when declaring a Processor instance. This will average the plateaus, and make the output batch size the same as the output batch size.
+
+* Passing the targets through the format_targets function. And it should be done before passing the data to the loss function during training or testing. 
 ```
  ... 
-
 predictions = processor(inputs)
 plateaued_targets = processor.format_targets(targets)
 loss = loss_fn(predictions, plateaued_targets)
