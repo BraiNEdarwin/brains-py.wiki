@@ -28,5 +28,4 @@ The solution is to change the default matplotlib engine to one that does not use
 ```python
 import matplotlib
 matplotlib.use('Agg')
-import matplotlib.pyplot as plt
 ```
