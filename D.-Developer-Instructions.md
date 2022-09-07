@@ -13,9 +13,9 @@ Here are the steps for making these packages work:
 
  * Open your conda terminal and activate the environment (if you do not have it activated already):  ````conda activate bspy-instr````
  * Install the packages from pip:
-   * ````pip install yapf````
-    * ````pip install flake8````
-    * ````pip install mypy````
+   * ````pip install yapf==0.31.0````
+    * ````pip install flake8==3.9.1````
+    * ````pip install mypy==0.812````
  * From the same terminal, Open Visual Studio Code with the command: ````code````
  * Go to the extensions marketplace (Ctrl+Shift+X)
  * Install the following extensions:
