@@ -8,10 +8,6 @@ The win32api library is needed in order to handle multi-threading on Windows mac
 
 This error is caused by a difference in the installation between the library versions. Sometimes, pypiwin32 automatically installs the library pywin32 in an incorrect version. The problem can be solved by running the following command in your environment:
 
-`pip install --upgrade pywin32==225`
-
-If this does not work, try doing it with the following commands:
-
 `pip uninstall pypiwin32 pywin32 -y && pip install pywin32==225`
 
 ## 2. RuntimeError: main thread is not in main loop
