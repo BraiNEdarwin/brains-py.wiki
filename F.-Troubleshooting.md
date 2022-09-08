@@ -10,6 +10,11 @@ This error is caused by a difference in the installation between the library ver
 
 `pip install --upgrade pywin32==225`
 
+If this does not work, try doing it with the following commands:
+
+`pip uninstall pypiwin32 pywin32 -y`
+`pip install pywin32==225`
+
 ## 2. RuntimeError: main thread is not in main loop
 
 By default matplotlib uses TK gui toolkit, when you're rendering an image without using the toolkit (i.e. into a file or a string), matplotlib still instantiates a window that doesn't get displayed, causing all kinds of problems. In order to avoid that, you should use an Agg backend. (from: [Alex Volkov](https://stackoverflow.com/questions/27147300/matplotlib-tcl-asyncdelete-async-handler-deleted-by-the-wrong-thread))
