@@ -12,8 +12,7 @@ This error is caused by a difference in the installation between the library ver
 
 If this does not work, try doing it with the following commands:
 
-`pip uninstall pypiwin32 pywin32 -y`
-`pip install pywin32==225`
+`pip uninstall pypiwin32 pywin32 -y && pip install pywin32==225`
 
 ## 2. RuntimeError: main thread is not in main loop
 
