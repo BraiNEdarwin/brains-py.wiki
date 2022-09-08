@@ -79,9 +79,10 @@ Then run this command:
 
 
 
-To check whether CUDA works properly with Pytorch, launch Python and input the following:
+To check whether CUDA works properly with Pytorch, launch Python from the activated environment 'bspy' and input the following:
 
 &gt;&gt;&gt; ``import torch``
+
 &gt;&gt;&gt; ``print(torch.cuda.is_available())``
 
 It should return "True" if CUDA support is available.
@@ -109,13 +110,9 @@ We recommend you to use the open source development environment of [Visual Studi
 This expansion of the installation is meant to be for computers at the laboratories only. If you are a new student and want to get access to the computers that are connected to National Instruments, please request the guide for newcomers to one of the organisers of this repository (Available on the Teams Group for BRAINS as [Newcomers guide to lab computers.docx](https://universiteittwente.sharepoint.com/:w:/r/sites/Brains-pyTestingDocumentation/Gedeelde%20documenten/General/Newcomers%20guide%20to%20lab%20computers%20MdJ_V2.docx?d=w1e4fc8b258184bf78418dd8d2ddb32f6&csf=1&web=1&e=WoUbEq). 
 
 
-### 6.1 Checking the right installation of win32api ###
-Open a conda terminal and activate the environment you just created by:
-`activate bspy`
-Then, initialise a python terminal by just writing:
-`python`
-Finally, try importing win32api by:
-`import win32api`
+### 6.1 Checking the right installation of win32api in Windows systems ###
+If you have an installation of a computer running National Instruments with windows, you can check if the win32api library was installed adequately as follows. Launching Python from the activated environment 'bspy' and input the following: 
+&gt;&gt;&gt; `import win32api`
 
 If there are no errors. The installation was successful. If there are errors, follow the troubleshooting of this wiki.
 
