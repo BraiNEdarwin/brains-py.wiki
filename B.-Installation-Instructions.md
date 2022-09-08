@@ -1,8 +1,8 @@
 ## 0. Prerequisite installs:
 
-**0.1** [Download](https://www.anaconda.com/download) and install Anaconda (with python3 version) for your Operating System, and install it following the official instructions ([Linux](https://docs.continuum.io/anaconda/install/linux/), [Windows](https://docs.continuum.io/anaconda/install/windows/), or [Mac](https://docs.continuum.io/anaconda/install/mac-os/))
+**0.1** [Download](https://www.anaconda.com/download) and install Anaconda (the current version at the time this wiki was written is 4.12.0) for your Operating System, and install it following the official instructions ([Linux](https://docs.continuum.io/anaconda/install/linux/), [Windows](https://docs.continuum.io/anaconda/install/windows/).
 
-**0.2** Download and install [git](https://git-scm.com/), depending on your skills to use the command line of git, you can also use a graphical user interface [extension](https://git-scm.com/downloads/guis) to help you manage the commands.
+**0.2** Download and install [git](https://git-scm.com/), if writing commands in git is daunting for you, you can also use a graphical user interface [extension](https://git-scm.com/downloads/guis) to help you manage the commands.
 
 **0.3** If your system has a [GPU that supports CUDA](https://developer.nvidia.com/cuda-gpus), install CUDA on your system first. Make sure that your Cuda version is the highest supported by the latest **PyTorch** libraries before installing Cuda [here](https://pytorch.org/get-started/locally/). You can download the version you need from the official NVIDIA website: [https://developer.nvidia.com/cuda-downloads](https://developer.nvidia.com/cuda-downloads).
 
@@ -31,25 +31,14 @@ If you are planning to add a new feature to this repository, please make sure th
 ``activate bspy``
 
 
+`pip install --upgrade pywin32==225`
 
-## 3. Install Pytorch
-
-Install the **pytorch** package on the environment you just created. The installation of the **pytorch** package depends on the hardware you are using to run it, particularly if you are using GPU(s) or not (see [link](https://pytorch.org/get-started/locally/)), for example:
-
-``conda install pytorch torchvision cpuonly -c pytorch``
-
-To check whether CUDA works properly with Pytorch, launch Python and input the following:
-
-&gt;&gt;&gt; ``import torch``
-&gt;&gt;&gt; ``print(torch.cuda.is_available())``
-
-It should return "True" if CUDA support is available.
+If this does not work, try doing it with the following commands:
 
 
+## 3. Install brains-py package
 
-## 4. Install brains-py package
-
-**4.1** go to the directory " **brains-py**", in the directory tree where you cloned the repository. Run the setup file. The setup file can be run with two flags: 'install' or 'develop'. If you intend to modify the code in any way in the future, perhaps adding a new feature, run the following command:
+**3.1** go to the directory " **brains-py**", in the directory tree where you cloned the repository. Run the setup file. The setup file can be run with two flags: 'install' or 'develop'. If you intend to modify the code in any way in the future, perhaps adding a new feature, run the following command:
 
 ``python setup.py develop``
 
@@ -59,18 +48,44 @@ If you are not planning to touch or modify the code of brains-py and you simply 
 
 ``python setup.py develop``
 
-**4.2** (Optional) If you require to install brainspy-tasks, go to the directory " **brainspy-tasks**" . Run the setup file with your custom flag:
+**3.2** (Optional) If you require to install brainspy-tasks, go to the directory " **brainspy-tasks**" . Run the setup file with your custom flag:
 
 ``python setup.py install`` 
 or 
 
 ``python setup.py develop``
 
-**4.3** (Optional) If you require to install brainspy-smg, go to the directory " **brainspy-smg**". Run the setup file with your custom flag:
+**3.3** (Optional) If you require to install brainspy-smg, go to the directory " **brainspy-smg**". Run the setup file with your custom flag:
 
 ``python setup.py install``
 or
 ``python setup.py develop``
+
+## 4. Finishing Pytorch Installation
+
+The installation of the **pytorch** package depends on the hardware you are using to run it, particularly if you are using GPU(s) or not (see [link](https://pytorch.org/get-started/locally/)). You can find more information on the official PyTorch website. Remember that the supported version of PyTorch for brains-py is 1.11.0. Other versions might work as well, try them at your own risk. You can complete your installation running one of the following commands, depending on if you have GPU (and the GPU version) or if you dont:
+
+### 4.1 You only have a CPU Only
+Then run this command:
+``conda install cpuonly -c pytorch``
+
+### 4.2 You have a GPU with CUDA 10.2 
+Then run this command:
+``conda install cudatoolkit=10.2 -c pytorch``
+
+### 4.3 You have a GPU with CUDA 11.3
+Then run this command:
+``conda install cudatoolkit=11.3 -c pytorch``
+
+
+
+To check whether CUDA works properly with Pytorch, launch Python and input the following:
+
+&gt;&gt;&gt; ``import torch``
+&gt;&gt;&gt; ``print(torch.cuda.is_available())``
+
+It should return "True" if CUDA support is available.
+
 
 ## 5. Development environment
 We recommend you to use the open source development environment of [Visual Studio Code](https://code.visualstudio.com/download) for python, which can be installed following the official [guide](https://code.visualstudio.com/docs/setup/setup-overview). For Ubuntu users, it is recommended to be installed using snap: ````sudo snap install --classic code````. We also recommend you to use an auto-formatter in order to follow PEP8. You can install several extensions that will help you with auto-formatting the code:
