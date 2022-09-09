@@ -2,6 +2,51 @@ This code contains useful libraries that are expected to be used and maintained 
 
 The development will follow the Github fork-and-pull workflow. You can have a look at how it works [here](https://reflectoring.io/github-fork-and-pull/).  Feel free to create your own fork of the repository. Make sure you [set this repository as upstream](https://help.github.com/en/articles/configuring-a-remote-for-a-fork), in order to be able to pull the latest changes of this repository to your own fork by [syncing](https://help.github.com/en/articles/syncing-a-fork). Pull requests on the original project will be accepted after maintainers have revised them. The code in this repository follows the [PEP8](https://www.python.org/dev/peps/pep-0008/) python coding style guide. Please make sure that your own fork is synced with this repository, and that it respects the PEP8 coding style.
 
+## 0. Prerequisite installs:
+
+**0.1** [[Download](https://www.anaconda.com/download)](https://www.anaconda.com/download) and install Anaconda (the current version at the time this wiki was written is 4.12.0) for your Operating System, and install it following the official instructions ([[Linux](https://docs.continuum.io/anaconda/install/linux/)](https://docs.continuum.io/anaconda/install/linux/), [[Windows](https://docs.continuum.io/anaconda/install/windows/)](https://docs.continuum.io/anaconda/install/windows/).
+
+**0.2** Download and install [[git](https://git-scm.com/)](https://git-scm.com/), if writing commands in git is daunting for you, you can also use a graphical user interface [[extension](https://git-scm.com/downloads/guis)](https://git-scm.com/downloads/guis) to help you manage the commands.
+
+**0.3** If your system has a [[GPU that supports CUDA](https://developer.nvidia.com/cuda-gpus)](https://developer.nvidia.com/cuda-gpus), install CUDA on your system first. Make sure that your Cuda version is the highest supported by the latest **PyTorch** libraries before installing Cuda [[here](https://pytorch.org/get-started/locally/)](https://pytorch.org/get-started/locally/). You can download the version you need from the official NVIDIA website: [https://developer.nvidia.com/cuda-downloads](https://developer.nvidia.com/cuda-downloads).
+
+## 1. Clone repository:
+
+**Before you start with the installation, decide if you are going to implement your own features that could benefit brains-py or any of its packages. If you are unsure about this, please contact either your University of Twente supervisor or one of the maintainers of this repository. If you are going to develop some code around brains-py please read the developer instructions before doing your installation. Feel free to create your own Github account and fork this repository. Once it is forked, you can clone it from your own fork, instead of this one. **
+
+[[Clone](https://word2md.com/C:%5CData%5CSoftware%5CClone)](https://word2md.com/C:%5CData%5CSoftware%5CClone) the repositories you need. Depending on your needs, you can clone, and follow the installation, of one or more of the following packages (brains-py, brainspy-tasks, and brainspy-smg). More information about the packages can be found in the user instructions.
+
+You might require to clone and install the packages from the official repository https://github.com/BraiNEdarwin, or from your own fork https://github.com/<your github username> . The main packages can be found in:
+
+- [https://github.com/BraiNEdarwin/brains-py.git](https://github.com/BraiNEdarwin/brains-py.git)
+- [https://github.com/BraiNEdarwin/brainspy-tasks.git](https://github.com/BraiNEdarwin/brainspy-tasks.git)
+- [https://github.com/BraiNEdarwin/brainspy-smg.git](https://github.com/BraiNEdarwin/brainspy-smg.git)
+
+If you are planning to add a new feature to this repository, please make sure that you have spoken on which branch it should be done.
+
+## 2. Create and activate Anaconda environment
+
+**2.1 Create** an environment (choose name, e.g. "bspy"):
+
+``conda create -n bspy python==3.9.1``
+
+**2.2. Activate** the environment:
+
+``activate bspy``
+
+## 3. Install brains-py package in development mode
+
+Go to the directory " **brains-py**", in the directory tree where you cloned the repository. Run the setup file. The setup file can be run with two flags: 'install' or 'develop'. If you intend to modify the code in any way in the future, perhaps adding a new feature, run the following command:
+
+``python setup.py develop``
+
+**3.2** (Optional) If you require to install brainspy-tasks, go to the directory " **brainspy-tasks**" . Run the setup file with your custom flag:
+
+``python setup.py develop`` 
+
+**3.3** (Optional) If you require to install brainspy-smg, go to the directory " **brainspy-smg**". Run the setup file with your custom flag:
+
+``python setup.py develop``
 
 ## Development environment
 
@@ -13,9 +58,10 @@ Here are the steps for making these packages work:
 
  * Open your conda terminal and activate the environment (if you do not have it activated already):  ````conda activate bspy-instr````
  * Install the packages from pip:
-   * ````pip install yapf==0.31.0````
+    * ````pip install yapf==0.31.0````
     * ````pip install flake8==3.9.1````
     * ````pip install mypy==0.812````
+    * ````pip install coverage==6.4````
  * From the same terminal, Open Visual Studio Code with the command: ````code````
  * Go to the extensions marketplace (Ctrl+Shift+X)
  * Install the following extensions:
@@ -42,3 +88,4 @@ Here are the steps for making these packages work:
 In order to add these args, click on the configurations (gear icon on the bottom left of visual studio), and then click on settings. You can find "flake8" on the search bar and click on "add item", under the "Flake8 Args" section. Add each line individually.
 
 These rules have been disabled because they go against the PEP8 recommended style. More info [here](https://www.flake8rules.com/rules/W503.html).
+
