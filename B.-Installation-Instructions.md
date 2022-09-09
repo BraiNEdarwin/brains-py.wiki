@@ -20,6 +20,8 @@
 You can install it directly via pip using: 
 ``pip install brains-py``
 
+If you want to use the package brainspy-smg, for surrogate model generation, you need to install it after installing brains-py:
+``pip install brainspy-smg``
 
 ## 4. Finishing Pytorch Installation
 
