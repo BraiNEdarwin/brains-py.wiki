@@ -61,24 +61,6 @@ If this does not work, try following the full commands from https://pytorch.org/
   
   - `conda install pytorch==1.11.0 torchvision==0.12.0 torchaudio==0.11.0 cudatoolkit=11.3 -c pytorch`
 
-## 5. Development environment
-
-We recommend you to use the open source development environment of [[Visual Studio Code](https://code.visualstudio.com/download)](https://code.visualstudio.com/download) for python, which can be installed following the official [[guide](https://code.visualstudio.com/docs/setup/setup-overview)](https://code.visualstudio.com/docs/setup/setup-overview). For Ubuntu users, it is recommended to be installed using snap: ````sudo snap install --classic code````. We also recommend you to use an auto-formatter in order to follow PEP8. You can install several extensions that will help you with auto-formatting the code:
-
-- Open your conda terminal and activate the environment (if you do not have it activated already): ````conda activate bspy-instr````
-- Install the auto-formatter packages from pip:
-  - ````pip install autopep8````
-  - ````pip install flake8````
-- From the same terminal, Open Visual Studio Code with the command: ````code````
-- Go to the extensions marketplace (Ctrl+Shift+X)
-- Install the following extensions:
-  - Python (Microsoft)
-  - YAML (Red Hat)
-  - Python-autopep8 (himanoa)
-  - cornflakes-linter (kevinglasson)
-- On Visual Studio Code, press Ctrl+Shif+P and write "Open Settings (JSON)". The configuration file should look like this:
-  - Note: If you are using windows, you should add a line that points to your flake8 installation: ````"cornflakes.linter.executablePath": "C:/Users/Your_user/AppData/Local/Continuum/anaconda3/envs/Scripts/flake8.exe"````
-
 ## 6. (Optional) Installation for computers using National Instruments
 
 This expansion of the installation is meant to be for computers at the laboratories only. If you are a new student and want to get access to the computers that are connected to National Instruments, please request the guide for newcomers to one of the organisers of this repository (Available on the Teams Group for BRAINS as [[Newcomers guide to lab computers.docx](https://universiteittwente.sharepoint.com/:w:/r/sites/Brains-pyTestingDocumentation/Gedeelde%20documenten/General/Newcomers%20guide%20to%20lab%20computers%20MdJ_V2.docx?d=w1e4fc8b258184bf78418dd8d2ddb32f6&csf=1&web=1&e=WoUbEq)](https://universiteittwente.sharepoint.com/:w:/r/sites/Brains-pyTestingDocumentation/Gedeelde%20documenten/General/Newcomers%20guide%20to%20lab%20computers%20MdJ_V2.docx?d=w1e4fc8b258184bf78418dd8d2ddb32f6&csf=1&web=1&e=WoUbEq).
