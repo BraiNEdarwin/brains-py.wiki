@@ -48,7 +48,7 @@ Go to the directory " **brains-py**", in the directory tree where you cloned the
 
 ``python setup.py develop``
 
-## Development environment
+## Prepare development environment
 
 We recommend you to use the open-source development environment of [Visual Studio Code](https://code.visualstudio.com/download) for python, which can be installed following the official [guide](https://code.visualstudio.com/docs/setup/setup-overview). For Ubuntu users, it is recommended to be installed using snap: ````sudo snap install --classic code````.
 
