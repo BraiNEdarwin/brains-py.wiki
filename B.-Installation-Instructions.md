@@ -78,6 +78,10 @@ For this extended installation, **it is mandatory to have the latest version of 
 If you have an installation of a computer running National Instruments with windows, you can check if the win32api library was installed adequately as follows. Launching Python from the activated environment 'bspy' and input the following: 
 &gt;&gt;&gt; `import win32api`
 
+If this throws an error, try reinstalling the package as follows:
+
+`pip uninstall pypiwin32 pywin32 -y && pip install pywin32==225`
+
 ### 6.3 Installing National Instruments Drivers (Linux)
 
 If you are using a Linux operating system, you need to compile the National Instruments driver packages yourself. You can find more information about which Linux distributions are supported [[here](https://www.ni.com/nl-nl/support/documentation/compatibility/17/ni-daqmx-base-and-linux---os-x-compatibility.html)](https://www.ni.com/nl-nl/support/documentation/compatibility/17/ni-daqmx-base-and-linux---os-x-compatibility.html). Follow these instructions, created by [[MRPT.org](https://www.mrpt.org/NI_DAQmx_Base_in_openSUSE_64bit)](https://www.mrpt.org/NI_DAQmx_Base_in_openSUSE_64bit), to compile the packages (on OpenSUSE).
