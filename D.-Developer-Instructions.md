@@ -89,3 +89,15 @@ In order to add these args, click on the configurations (gear icon on the bottom
 
 These rules have been disabled because they go against the PEP8 recommended style. More info [here](https://www.flake8rules.com/rules/W503.html).
 
+## Running tests
+Developers of the library are expected to create their own tests. The library used for performing the tests is called unittest.
+
+You can run tests by executing the following command in your environment, in the root folder of your project (e.g., brains-py):
+`python -m coverage run -m unittest`
+
+Note that tests can be executed in different modes, depending on if there are National Instrument devices connected or not. To modify the different modes, you can access the variable __TEST_MODE__ at the root package (e.g., brainspy.__TEST_MODE__). There are three test modes: SIMULATION_PC, HARDWARE_NIDAQ, and HARDWARE_CDAQ. Choose any of those strings depending on which equipment you have connected.
+
+You can have more information about how to create tests and run coverage tests here: https://www.pythontutorial.net/python-unit-testing/python-unittest-coverage/ 
+
+## Continuous integration
+Continuous integration is supported using circleci.org. You can create an account, give permission to access github, and monitor the status of the tests with your latest commits. This can be done on both a fork or the main repository, depending on where do you have access.  
