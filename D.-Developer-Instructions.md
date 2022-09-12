@@ -100,4 +100,8 @@ Note that tests can be executed in different modes, depending on if there are Na
 You can have more information about how to create tests and run coverage tests here: https://www.pythontutorial.net/python-unit-testing/python-unittest-coverage/ 
 
 ## Continuous integration
-Continuous integration is supported using circleci.org. You can create an account, give permission to access github, and monitor the status of the tests with your latest commits. This can be done on both a fork or the main repository, depending on where do you have access.  
+Continuous integration is supported using circleci.org. You can create an account, give permission to access github, and monitor the status of the tests with your latest commits. This can be done on both a fork or the main repository, depending on where do you have access.
+
+## Updating package in pip
+You can update the brainspy package in pip by updating the version in setup.py, and using twine: 
+`python -m twine upload dist/*`
