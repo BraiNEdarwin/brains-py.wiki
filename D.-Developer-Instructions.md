@@ -103,5 +103,11 @@ You can have more information about how to create tests and run coverage tests h
 Continuous integration is supported using circleci.org. You can create an account, give permission to access github, and monitor the status of the tests with your latest commits. This can be done on both a fork or the main repository, depending on where do you have access.
 
 ## Updating package in pip
-You can update the brainspy package in pip by updating the version in setup.py, and using twine: 
+You can update the brainspy package in pip by updating the version in setup.py. After the version is updated, make sure it passes all the tests. If the current version passes all tests, you can create the dist files using:
+`python setup.py sdist`
+
+Finally, you can upload the dist files using twine: 
 `python -m twine upload dist/*`
+
+You will be prompted for the credentials. If twine is not installed, you can install it via:
+`pip install twine`
