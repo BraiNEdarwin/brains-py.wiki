@@ -1,6 +1,16 @@
 The software is provided with some usage examples in the form of Jupiter notebooks. These can be found in brainspy-examples. Below, a general explanation of how to create a custom model is provided. 
 
 ## Loading and using a single surrogate model
+
+If you have been handled a surrogate model file (training_data.pt) and you want to start making predictions you can do them following the code that is shown below. The training_data.pt file will contain the following information:
+
+* epoch: epoch at which the model was saved
+* model_state_dict: state dictionary of pytorch. Check for more information [here](https://pytorch.org/tutorials/beginner/saving_loading_models.html?highlight=load_state_dict).
+* info: Relevant information needed to load a surrogate model such as the neural network structure it had, relevant electrode information, as well as a copy of the configuration files with which the model data was gathered and the model trained.
+* train_losses: The loss values obtained on the training dataset at each epoch
+* val_losses: The loss values obtained on the validation dataset at each epoch 
+* min_val_loss: Minimum loss obtained by the model on the validation dataset
+
 ```
     import torch
 
