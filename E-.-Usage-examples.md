@@ -2,7 +2,7 @@ The software is provided with some usage examples in the form of Jupiter noteboo
 
 ## Loading and using a single surrogate model
 
-If you have been handled a surrogate model file (training_data.pt) and you want to start making predictions you can do them following the code that is shown below. The training_data.pt file will contain the following information:
+If you have been handed a surrogate model file (training_data.pt) and you want to start making predictions you can do them following the code that is shown below. The training_data.pt file will contain the following information:
 
 * epoch: epoch at which the model was saved
 * model_state_dict: state dictionary of pytorch. Check for more information [here](https://pytorch.org/tutorials/beginner/saving_loading_models.html?highlight=load_state_dict).
