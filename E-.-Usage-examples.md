@@ -1,6 +1,6 @@
 The software is provided with some usage examples in the form of Jupiter notebooks. These can be found in brainspy-examples. Below, a general explanation of how to create a custom model is provided. 
 
-## Loading and using a single surrogate model
+## Loading and using a single surrogate model using Processor
 
 If you have been handed a surrogate model file (training_data.pt) and you want to start making predictions you can do them following the code that is shown below. The training_data.pt file will contain the following information:
 
@@ -51,7 +51,44 @@ If you have been handed a surrogate model file (training_data.pt) and you want t
     plt.plot(predictions.detach().cpu())
     plt.show()
 ```
+## Loading and using a single surrogate model Processor and validating it in hardware
 
+```
+
+import torch
+
+from brainspy.processors.processor import Processor
+from brainspy.utils.io import load_configs
+from brainspy.utils.transforms import linear_transform
+from brainspy.utils.pytorch import TorchUtils as TU
+from bspysmg.utils.inputs import generate_sawtooth_simple
+
+model_data = torch.load('C:/Users/Unai/Documents/programming/smg_basic/tmp/training_data.pt',map_location=TU.get_device())
+configs = load_configs('configs_simple_sw.yaml')
+hw_configs = load_configs('configs_simple.yaml')
+p = Processor(configs, model_state_dict=model_data['model_state_dict'], info=model_data['info'])
+
+
+
+random_data = torch.rand(256,7,device=TU.get_device()) # 256 data points with 7 inputs, Send the model to CPU or GPU (Same place as where the state dictionary and the model are)
+
+idx = 2
+# (OPTIONAL) Linearly transform data to the adequate ranges
+min_ranges = p.get_voltage_ranges()[:, 0]
+max_ranges = p.get_voltage_ranges()[:, 1]
+
+data = torch.zeros(1000,7)
+data[:,idx] = TU.format(generate_sawtooth_simple(min_ranges[idx].item(), max_ranges[idx].item(), 1000))
+
+sw_prediction = p(data)
+
+p.swap(hw_configs, info=model_data['info'])
+
+hw_prediction = p(data)
+#a = DNPU(p, data_input_indices=[[1,2]])
+#best_model =  torch.load('C:/Users/Unai/Documents/programming/smg_basic/tmp/ring_classification_gap_0.5_2022_09_12_141505/reproducibility/best_model_raw.pt',map_location=TU.get_device())
+print(list(model_data))
+```
 ## Creating a custom model with a single DNPU layer
 
 The main intention for this library is to be used as an extension of PyTorch, where you can create your custom dopant-network based circuit designs to simulate them and find adequate control voltages for a particular task. Then, the library will support testing if this behaviour matches with real hardware dopant-network devices. Custom models are expected to be an instance of torch.nn.Module. An example of a custom model with a single DNPU is presented below. Note that, this example is for a single DNPU module, and that if more were required, some of the functions that need to be implemented change. 
