@@ -1,6 +1,42 @@
 The software is provided with some usage examples in the form of Jupiter notebooks. These can be found in brainspy-examples. Below, a general explanation of how to create a custom model is provided. 
 
-## Loading a surrogate model
+## Loading and using a single surrogate model
+```
+    import torch
+
+    import matplotlib.pyplot as plt
+
+    from brainspy.processors.processor import Processor
+
+    from brainspy.utils.pytorch import TorchUtils as TU
+    from brainspy.utils.io import load_configs
+    from brainspy.utils.transforms import linear_transform
+
+    model_data = torch.load('training_data.pt', map_location=TU.get_device(
+    ))  # Load the data from the model into the right device (CPU or GPU)
+    configs = load_configs('processor_configs.yaml')
+
+    p = Processor(configs,
+                  model_state_dict=model_data['model_state_dict'],
+                  info=model_data['info'])
+
+    random_data = torch.rand(256, 7)  # 256 data points with 7 inputs
+
+    # (OPTIONAL) Linearly transform data to the adequate ranges
+    min_ranges = p.get_voltage_ranges()[:, 0]
+    max_ranges = p.get_voltage_ranges()[:, 1]
+
+    transformed_random_data = linear_transform(min_ranges, max_ranges,
+                                               random_data.min(),
+                                               random_data.max(), random_data)
+
+    # Read predictions from model
+
+    predictions = p(transformed_random_data)
+
+    plt.plot(predictions.detach().cpu())
+    plt.show()
+```
 
 ## Creating a custom model with a single DNPU layer
 
