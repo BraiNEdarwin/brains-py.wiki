@@ -24,13 +24,17 @@ If you have been handled a surrogate model file (training_data.pt) and you want 
 
     model_data = torch.load('training_data.pt', map_location=TU.get_device(
     ))  # Load the data from the model into the right device (CPU or GPU)
+
     configs = load_configs('processor_configs.yaml')
 
     p = Processor(configs,
                   model_state_dict=model_data['model_state_dict'],
                   info=model_data['info'])
 
-    random_data = torch.rand(256, 7)  # 256 data points with 7 inputs
+    p = TU.format(p) # Send the model to CPU or GPU (Same place as where the state dictionary is)
+
+    random_data = torch.rand(256,7,device=TU.get_device()) # 256 data points with 7 inputs, Send the model to CPU or GPU (Same place as where the state dictionary and the model are)
+
 
     # (OPTIONAL) Linearly transform data to the adequate ranges
     min_ranges = p.get_voltage_ranges()[:, 0]
