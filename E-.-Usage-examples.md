@@ -1,6 +1,7 @@
 The software is provided with some usage examples in the form of Jupiter notebooks. These can be found in brainspy-examples. Below, a general explanation of how to create a custom model is provided. 
 
-## Loading and using a single surrogate model using Processor
+# 1. Processor
+## 1.1 Loading and using a single surrogate model using Processor
 
 If you have been handed a surrogate model file (training_data.pt) and you want to start making predictions you can do them following the code that is shown below. The training_data.pt file will contain the following information:
 
@@ -59,7 +60,7 @@ waveform:
   plateau_length: 30
   slope_length: 30
 ```
-## Loading and using a single surrogate model Processor and validating it in hardware
+## 1.2 Loading and using a single surrogate model Processor and validating it in hardware
 Following the usage example below, the same data can be measured on the software simulation than on hardware, as follows:
 ```
 
@@ -143,7 +144,11 @@ driver:
       readout_instrument: cDAQ2Mod8
       readout_channels: [0] # Analogue input channel(s) of ADC
 ```
-## Creating a custom model with a single DNPU layer
+# 2. DNPU
+
+ 
+# 3. Custom Models
+## 3.1 Creating a custom model with a single DNPU layer
 
 The main intention for this library is to be used as an extension of PyTorch, where you can create your custom dopant-network based circuit designs to simulate them and find adequate control voltages for a particular task. Then, the library will support testing if this behaviour matches with real hardware dopant-network devices. Custom models are expected to be an instance of torch.nn.Module. An example of a custom model with a single DNPU is presented below. Note that, this example is for a single DNPU module, and that if more were required, some of the functions that need to be implemented change. 
 
@@ -222,7 +227,7 @@ class SingleDNPUCustomModel(torch.nn.Module):
     def close(self):
         self.dnpu.close()
 ```
-## Creating a custom model with multiple DNPU layers
+## 3.2 Creating a custom model with multiple DNPU layers
 
 ```
 import torch
@@ -446,7 +451,6 @@ accuracy: # Configurations for the perceptron
   worker_no: 0
   pin_memory: False
 ```
-## Example: How to validate on hardware the ring classification
 
 ## Other usage examples
 This section covers a very simple description of usage cases. For other usage cases related to the surrogate model generation, have a look at the [usage examples of the brainspy-smg Wiki](https://github.com/BraiNEdarwin/brainspy-smg/wiki/E-.-Usage-examples). For more advanced examples, have a look at the Jupyter notebooks on [brainspy-tasks](https://github.com/BraiNEdarwin/brainspy-tasks).
