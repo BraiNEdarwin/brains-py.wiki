@@ -1,8 +1,8 @@
 ## 0. Prerequisite installs:
 
-**0.1** [[Download](https://www.anaconda.com/download)](https://www.anaconda.com/download) and install Anaconda (the current version at the time this wiki was written is 4.12.0) for your Operating System, and install it following the official instructions ([[Linux](https://docs.continuum.io/anaconda/install/linux/)](https://docs.continuum.io/anaconda/install/linux/), [[Windows](https://docs.continuum.io/anaconda/install/windows/)](https://docs.continuum.io/anaconda/install/windows/).
+**0.1** [Download](https://www.anaconda.com/download) and install Anaconda (the current version at the time this wiki was written is 4.12.0) for your Operating System, and install it following the official instructions for [Linux](https://docs.continuum.io/anaconda/install/linux/), or for [Windows](https://docs.continuum.io/anaconda/install/windows/).
 
-**0.2** If your system has a [[GPU that supports CUDA](https://developer.nvidia.com/cuda-gpus)](https://developer.nvidia.com/cuda-gpus), install CUDA on your system first. Make sure that your Cuda version is the highest supported by the latest **PyTorch** libraries before installing Cuda [[here](https://pytorch.org/get-started/locally/)](https://pytorch.org/get-started/locally/). You can download the version you need from the official NVIDIA website: [https://developer.nvidia.com/cuda-downloads](https://developer.nvidia.com/cuda-downloads).
+**0.2** If your system has a [GPU that supports CUDA](https://developer.nvidia.com/cuda-gpus), install CUDA on your system first. Make sure that your Cuda version is the highest supported by the latest **PyTorch** libraries before installing Cuda [here](https://pytorch.org/get-started/locally/). You can download the version you need from the official NVIDIA [website](https://developer.nvidia.com/cuda-downloads).
 
 
 ## 1. Create and activate Anaconda environment
@@ -25,7 +25,7 @@ If you want to use the package brainspy-smg, for surrogate model generation, you
 
 ## 4. Finishing Pytorch Installation
 
-The installation of the **pytorch** package depends on the hardware you are using to run it, particularly if you are using GPU(s) or not (see [[link](https://pytorch.org/get-started/locally/)](https://pytorch.org/get-started/locally/)). You can find more information on the official PyTorch website. Remember that the supported version of PyTorch for brains-py is 1.11.0. Other versions might work as well, try them at your own risk. You can complete your installation running one of the following commands, depending on how is your computer:
+The installation of the **pytorch** package depends on the hardware you are using to run it, particularly if you are using GPU(s) or not, see [PyTorch](https://pytorch.org/get-started/locally/). You can find more information on the official PyTorch website. Remember that the supported version of PyTorch for brains-py is 1.11.0. Other versions might work as well, try them at your own risk. You can complete your installation running one of the following commands, depending on how is your computer:
 
 - If you do **not** have a GPU, and only a CPU, then run this command:
   
@@ -65,13 +65,13 @@ If this does not work, try following the full commands from https://pytorch.org/
 
 ## 6. (Optional) Installation for computers using National Instruments
 
-This expansion of the installation is meant to be for computers at the laboratories only. If you are a new student and want to get access to the computers that are connected to National Instruments, please request the guide for newcomers to one of the organisers of this repository (Available on the Teams Group for BRAINS as [[Newcomers guide to lab computers.docx](https://universiteittwente.sharepoint.com/:w:/r/sites/Brains-pyTestingDocumentation/Gedeelde%20documenten/General/Newcomers%20guide%20to%20lab%20computers%20MdJ_V2.docx?d=w1e4fc8b258184bf78418dd8d2ddb32f6&csf=1&web=1&e=WoUbEq)](https://universiteittwente.sharepoint.com/:w:/r/sites/Brains-pyTestingDocumentation/Gedeelde%20documenten/General/Newcomers%20guide%20to%20lab%20computers%20MdJ_V2.docx?d=w1e4fc8b258184bf78418dd8d2ddb32f6&csf=1&web=1&e=WoUbEq).
+This expansion of the installation is meant to be for computers at the laboratories only. If you are a new student and want to get access to the computers that are connected to National Instruments, please request the guide for newcomers to one of the organisers of this repository (Available on the Teams Group for BRAINS as [Newcomers guide to lab computers.docx](https://universiteittwente.sharepoint.com/:w:/r/sites/Brains-pyTestingDocumentation/Gedeelde%20documenten/General/Newcomers%20guide%20to%20lab%20computers%20MdJ_V2.docx?d=w1e4fc8b258184bf78418dd8d2ddb32f6&csf=1&web=1&e=WoUbEq).
 
 ### 6.2 Installing National Instruments Drivers (Windows)
 
-As further explained in the [[Introduction](https://github.com/BraiNEdarwin/brains-py/wiki/A.-Introduction)](https://github.com/BraiNEdarwin/brains-py/wiki/A.-Introduction), this repository has been created to support different combinations of National Instruments (NI) products. If you are installing this repository on a new hardware setup, from scratch, you will also need to [download](https://www.ni.com/nl-nl/support/downloads/software-products/download.labview.html#369643) install the drivers for the instruments. Particularly the NI-DAQmx. Although it is not strictly necessary, you can also [download](https://www.ni.com/nl-nl/support/downloads/software-products/download.labview.html#369643) and install Labview for Windows, Mac OS or Linux.
+As further explained in the [Introduction](https://github.com/BraiNEdarwin/brains-py/wiki/A.-Introduction), this repository has been created to support different combinations of National Instruments (NI) products. If you are installing this repository on a new hardware setup, from scratch, you will also need to [download](https://www.ni.com/nl-nl/support/downloads/software-products/download.labview.html#369643) install the drivers for the instruments. Particularly the NI-DAQmx. Although it is not strictly necessary, you can also [download](https://www.ni.com/nl-nl/support/downloads/software-products/download.labview.html#369643) and install Labview for Windows, Mac OS or Linux.
 
-For this extended installation, **it is mandatory to have the latest version of NiDaQMX drivers installed** from the official website of National Instruments, as the python libraries are just a wrapper for their compiled libraries. If you are using a Windows operating system, you can simply [[download](https://www.ni.com/nl-nl/support/downloads/drivers/download.ni-daqmx.html)](https://www.ni.com/nl-nl/support/downloads/drivers/download.ni-daqmx.html) the drivers from their official website.
+For this extended installation, **it is mandatory to have the latest version of NiDaQMX drivers installed** from the official website of National Instruments, as the python libraries are just a wrapper for their compiled libraries. If you are using a Windows operating system, you can simply [download](https://www.ni.com/nl-nl/support/downloads/drivers/download.ni-daqmx.html) the drivers from their official website.
 
 ### 6.2.1 Checking the right installation of win32api in Windows systems
 
@@ -84,7 +84,7 @@ If this throws an error, try reinstalling the package as follows:
 
 ### 6.3 Installing National Instruments Drivers (Linux)
 
-If you are using a Linux operating system, you need to compile the National Instruments driver packages yourself. You can find more information about which Linux distributions are supported [[here](https://www.ni.com/nl-nl/support/documentation/compatibility/17/ni-daqmx-base-and-linux---os-x-compatibility.html)](https://www.ni.com/nl-nl/support/documentation/compatibility/17/ni-daqmx-base-and-linux---os-x-compatibility.html). Follow these instructions, created by [[MRPT.org](https://www.mrpt.org/NI_DAQmx_Base_in_openSUSE_64bit)](https://www.mrpt.org/NI_DAQmx_Base_in_openSUSE_64bit), to compile the packages (on OpenSUSE).
+If you are using a Linux operating system, you need to compile the National Instruments driver packages yourself. You can find more information about which Linux distributions are supported [here](https://www.ni.com/nl-nl/support/documentation/compatibility/17/ni-daqmx-base-and-linux---os-x-compatibility.html). Follow these instructions, created by [MRPT.org](https://www.mrpt.org/NI_DAQmx_Base_in_openSUSE_64bit), to compile the packages (on OpenSUSE).
 
 #### 6.3.1 Prepare to build kernel sources
 
@@ -109,7 +109,7 @@ make modules_prepare # Prepare the headers for compilation
 
 NI KAL is National Instruments’ Kernel Abstraction Layer (KAL). It is required before installing NI DAQmx Base or any other NI stuff.
 
-- [[Download](https://www.ni.com/nl-nl/support/downloads/drivers/download.ni-kal.html#334223)](https://www.ni.com/nl-nl/support/downloads/drivers/download.ni-kal.html#334223) the latest version of NI KAL from the official website.
+- [Download](https://www.ni.com/nl-nl/support/downloads/drivers/download.ni-kal.html#334223) the latest version of NI KAL from the official website.
 - Extract the .iso file, for example, right-clicking on it and selecting “Extract”.
 - Say you have now NIKAL contents in ~/Downloads/NIKAL24. Open a console and run:
   - ``cd ~/Downloads/NIKAL24``
@@ -133,7 +133,7 @@ You should see something like:
 
 Installing DAQmx Base in a 64bit OS is not officially supported by NI, so a few extra steps are required. Here is the recipe:
 
-- [[Download](https://www.ni.com/nl-nl/support/downloads/drivers/download.ni-daqmx-base.html#326059)](https://www.ni.com/nl-nl/support/downloads/drivers/download.ni-daqmx-base.html#326059) the latest Linux version of NI DAQmx Base
+- [Download](https://www.ni.com/nl-nl/support/downloads/drivers/download.ni-daqmx-base.html#326059) the latest Linux version of NI DAQmx Base
 - Save the `nidaqmxbase-3.7.0.iso ` file, for example to `~/Downloads`.
 - Open a console in the download directory and extract the ISO contents into a new directory named “DAQmx”:
 
