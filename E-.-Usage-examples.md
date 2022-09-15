@@ -145,8 +145,50 @@ driver:
       readout_channels: [0] # Analogue input channel(s) of ADC
 ```
 # 2. DNPU
+The main difference between the processor and the DNPU is that the DNPU has only data input electrodes, and it handles internally the control voltage electrodes, as opposed to having only activation electrodes. The DNPU also stores, the control voltage electrodes. When saving a DNPU containing a solution for a particular task during simulations, it can also be reproduced and validated against its hardware component. The procedure is very similar to doing it only with a Processor, and the same configs shown in the previous examples can be used:
 
- 
+```
+
+import torch
+
+from brainspy.processors.processor import Processor
+from brainspy.processors.dnpu import DNPU
+from brainspy.utils.io import load_configs
+from brainspy.utils.pytorch import TorchUtils as TU
+from bspysmg.utils.inputs import generate_sawtooth_simple
+
+
+sw_configs = load_configs('sw_processor_configs.yaml')
+hw_configs = load_configs('hw_processor_configs.yaml')
+
+model_data = torch.load('training_data.pt',map_location=TU.get_device()) # Weights and info dictionary from the processor
+dnpu_state_dict = torch.load('dnpu_state_dict.pt',map_location=TU.get_device()) # Weights of the control voltages
+
+p = Processor(configs, info=model_data['info']) # Load the processor with random weights
+dnpu = DNPU(p, data_input_indices=[[1,2]]) # Load an instance of a DNPU
+
+dnpu.load_state_dict(state_dict=dnpu_state_dict) # Load the state dictionary for the DNPU
+
+# The data below creates a sawtooth from zero to a minimum point, to a maximum point and then back to zero again
+idx = 1
+size = 2000
+
+min_ranges = p.get_voltage_ranges()[:, 0]
+max_ranges = p.get_voltage_ranges()[:, 1]
+
+data = torch.zeros(size,2)
+data[:,idx] = TU.format(generate_sawtooth_simple(min_ranges[idx].item(), max_ranges[idx].item(), size))
+##############
+
+sw_prediction = dnpu(data) # Make a prediction on the software simulated DNPU
+
+dnpu.hw_eval(hw_configs, data_input_indices=[[1,2]] ) # Put the DNPU in hardware evaluation mode
+
+hw_prediction = dnpu(data) # Make a prediction using hardware, and the same input data
+
+p.close()
+```
+
 # 3. Custom Models
 ## 3.1 Creating a custom model with a single DNPU layer
 
