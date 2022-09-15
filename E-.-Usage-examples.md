@@ -60,7 +60,7 @@ waveform:
   plateau_length: 30
   slope_length: 30
 ```
-## 1.2 Loading and using a single surrogate model Processor and validating it in hardware
+## 1.2 Validating a simulated Processor in hardware
 Following the usage example below, the same data can be measured on the software simulation than on hardware, as follows:
 ```
 
