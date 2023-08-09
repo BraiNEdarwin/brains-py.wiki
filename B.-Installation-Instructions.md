@@ -18,7 +18,7 @@
 ## 3. Install brains-py package
 
 You can install it directly via pip using: 
-``pip install brains-py``
+``pip install brainspy``
 
 If you want to use the package brainspy-smg, for surrogate model generation, you need to install it after installing brains-py:
 ``pip install brainspy-smg``
